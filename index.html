@@ -914,6 +914,17 @@
             margin: 0.5rem 0;
         }
 
+        .order-sent-banner {
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #4ade80;
+            padding: 1rem;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
         @media (max-width: 900px) {
             nav ul { display: none; }
             .hero { flex-direction: column; text-align: center; padding-top: 7rem; }
@@ -1187,7 +1198,6 @@
 
             const focusedSrc = `https://maps.google.com/maps?q=${JHANKS_LAT},${JHANKS_LNG}&t=&z=19&ie=UTF8&iwloc=&output=embed`;
 
-            // Reiniciar animación de radar si se vuelve a pulsar
             mapContainer.classList.remove("located");
             void mapContainer.offsetWidth;
             mapContainer.classList.add("located");
@@ -1546,7 +1556,7 @@
             updateCartUI();
         }
 
-        function updateCartUI() {
+        function updateCartUI(justSent = false) {
             const itemsContainer = document.getElementById("cart-items");
             const countBadge = document.getElementById("cart-count");
             const totalEl = document.getElementById("cart-total");
@@ -1563,7 +1573,10 @@
             }
 
             if (cart.length === 0) {
-                itemsContainer.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>`;
+                const sentNotice = justSent
+                    ? `<div class="order-sent-banner"><i class="fa-solid fa-circle-check"></i> <strong>¡Pedido enviado a WhatsApp!</strong><br>Si deseas pedir algo más, agrégalo desde la carta.</div>`
+                    : "";
+                itemsContainer.innerHTML = `${sentNotice}<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>`;
                 return;
             }
 
@@ -1586,10 +1599,10 @@
             document.getElementById("cart-overlay").classList.toggle("open");
         }
 
-        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL)
+        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL + VACIADO DE CARRITO)
         function sendWhatsApp() {
             if (cart.length === 0) {
-                alert("Agrega productos a tu carrito antes de enviar el pedido.");
+                alert("Tu carrito está vacío. Agrega productos antes de enviar el pedido.");
                 return;
             }
             const name = document.getElementById("client-name").value.trim();
@@ -1624,6 +1637,10 @@
             message += `_Gracias por preferir a Jh@nk´s. ¡Preparamos tu pedido al instante!_`;
 
             recordOrderInDailySales(cart);
+
+            // Vaciar carrito y actualizar interfaz inmediatamente para evitar reenvíos duplicados
+            cart = [];
+            updateCartUI(true);
 
             const phone = "573108159422";
             const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;

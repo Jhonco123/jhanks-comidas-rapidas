@@ -683,7 +683,6 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -85%);
             background: var(--accent);
             color: #fff;
             width: 42px;
@@ -1105,14 +1104,14 @@
                         <p>+57 310 815 9422</p>
                     </div>
                 </div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Diagonal+16d+11e+15+Barrio+El+Rosario+Pasto+Narino" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content: center;">
+                <a href="https://www.google.com/maps/search/?api=1&query=1.1900891206045323,-77.26169614141791" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content: center;">
                     <i class="fa-solid fa-route"></i> Abrir Ruta en Google Maps
                 </a>
             </div>
             <div class="map-container" id="map-container">
                 <iframe 
                     id="jhanks-map-iframe"
-                    src="https://maps.google.com/maps?q=Barrio%20El%20Rosario,%20Pasto,%20Narino&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    src="https://maps.google.com/maps?q=1.1900891206045323,-77.26169614141791&t=&z=16&ie=UTF8&iwloc=&output=embed" 
                     allowfullscreen="" loading="lazy">
                 </iframe>
                 <div class="map-radar-overlay" id="map-radar-overlay">
@@ -1124,10 +1123,10 @@
                 </div>
                 <div class="map-callout-banner" id="map-callout-banner">
                     <div>
-                        <strong><i class="fa-solid fa-location-crosshairs"></i> Jh@nk´s Comidas Rápidas — Ubicación Enfocada</strong>
+                        <strong><i class="fa-solid fa-location-crosshairs"></i> Jh@nk´s Comidas Rápidas — Punto Exacto</strong>
                         <span>Diagonal 16D # 11E-15, Barrio El Rosario, Pasto</span>
                     </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Diagonal+16d+11e+15+Barrio+El+Rosario+Pasto+Narino" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.82rem;">
+                    <a href="https://www.google.com/maps/search/?api=1&query=1.1900891206045323,-77.26169614141791" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.82rem;">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i> GPS
                     </a>
                 </div>
@@ -1175,6 +1174,10 @@
     </a>
 
     <script>
+        // COORDENADAS EXACTAS DE JH@NK'S COMIDAS RÁPIDAS
+        const JHANKS_LAT = 1.1900891206045323;
+        const JHANKS_LNG = -77.26169614141791;
+
         // ENFOCAR UBICACIÓN EXACTA EN EL MAPA CON EFECTO RADAR
         function enfocarUbicacionEnMapa() {
             const mapContainer = document.getElementById("map-container");
@@ -1182,7 +1185,7 @@
             const btn = document.getElementById("btn-ubicar-mapa");
             const btnText = document.getElementById("btn-ubicar-text");
 
-            const focusedSrc = "https://maps.google.com/maps?q=Diagonal+16D+%23+11E-15,+Barrio+El+Rosario,+Pasto,+Narino&t=&z=18&ie=UTF8&iwloc=&output=embed";
+            const focusedSrc = `https://maps.google.com/maps?q=${JHANKS_LAT},${JHANKS_LNG}&t=&z=19&ie=UTF8&iwloc=&output=embed`;
 
             // Reiniciar animación de radar si se vuelve a pulsar
             mapContainer.classList.remove("located");
@@ -1192,7 +1195,7 @@
             iframe.src = focusedSrc;
 
             if (btn) btn.classList.add("active-pin");
-            if (btnText) btnText.textContent = "Ubicación enfocada en el mapa";
+            if (btnText) btnText.textContent = "Ubicación exacta fijada";
 
             mapContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }

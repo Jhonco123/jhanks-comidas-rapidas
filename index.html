@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Librería QR -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Librería Exportar Excel (.xlsx) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <!-- GSAP Animaciones -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -226,6 +228,25 @@
             border-color: var(--text-main);
         }
 
+        .btn-excel {
+            background: #107c41;
+            color: #fff;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-excel:hover {
+            background: #159950;
+            transform: translateY(-2px);
+        }
+
         .hero-visual {
             position: relative;
             width: 45%;
@@ -377,7 +398,7 @@
             color: #fff;
         }
 
-        /* RESUMEN DE VENTAS DEL DÍA (SOLO ADMIN) */
+        /* RESUMEN DE VENTAS E HISTORIAL (SOLO ADMIN) */
         .sales-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -390,7 +411,7 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 1.2rem;
             padding-bottom: 1.2rem;
             border-bottom: 1px solid var(--border);
             margin-bottom: 1.5rem;
@@ -398,7 +419,7 @@
 
         .sales-stats {
             display: flex;
-            gap: 1.5rem;
+            gap: 1rem;
             flex-wrap: wrap;
         }
 
@@ -418,6 +439,33 @@
         .stat-box strong {
             font-size: 1.3rem;
             color: var(--accent);
+        }
+
+        .date-selector-box {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 0.65rem 1rem;
+            border-radius: 14px;
+        }
+
+        .date-selector-box label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .date-selector-box select {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
         }
 
         .sales-table-wrap {
@@ -793,28 +841,37 @@
         </div>
     </section>
 
-    <!-- RESUMEN DE VENTAS DEL DÍA (OCULTO POR DEFECTO - SOLO ADMIN) -->
+    <!-- RESUMEN DE VENTAS E HISTORIAL (OCULTO POR DEFECTO - SOLO ADMIN) -->
     <section id="ventas-dia" style="display: none;">
         <div class="section-header">
-            <h2>Resumen de Ventas del Día (Caja)</h2>
-            <p id="sales-date-label">Control privado de productos vendidos, precios y total acumulado</p>
+            <h2>Control de Ventas e Historial (Caja)</h2>
+            <p id="sales-date-label">Historial guardado por fecha con exportación a Excel</p>
         </div>
 
         <div class="sales-card">
             <div class="sales-top">
                 <div class="sales-stats">
                     <div class="stat-box">
-                        <span>Productos Vendidos</span>
+                        <span>Ítems (Fecha)</span>
                         <strong id="daily-units">0</strong>
                     </div>
                     <div class="stat-box">
-                        <span>Pedidos del Día</span>
+                        <span>Pedidos (Fecha)</span>
                         <strong id="daily-orders">0</strong>
                     </div>
                     <div class="stat-box">
-                        <span>Total Vendido Hoy</span>
+                        <span>Total Fecha</span>
                         <strong id="daily-total">$0</strong>
                     </div>
+                    <div class="stat-box">
+                        <span>Acumulado Histórico</span>
+                        <strong id="history-total">$0</strong>
+                    </div>
+                </div>
+
+                <div class="date-selector-box">
+                    <label for="sales-date-select"><i class="fa-solid fa-calendar-days"></i> Fecha:</label>
+                    <select id="sales-date-select" onchange="onSelectSalesDate(this.value)"></select>
                 </div>
             </div>
 
@@ -830,18 +887,21 @@
                     </thead>
                     <tbody id="daily-sales-body">
                         <tr>
-                            <td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas hoy.</td>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas para esta fecha.</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="sales-actions">
+                <button class="btn-excel" onclick="exportSalesToExcel()">
+                    <i class="fa-solid fa-file-excel"></i> Exportar a Excel (.xlsx)
+                </button>
                 <button class="btn-primary" onclick="sendDailySummaryWhatsApp()">
                     <i class="fa-brands fa-whatsapp"></i> Enviar Cierre por WhatsApp
                 </button>
-                <button class="btn-secondary" onclick="clearDailySales()">
-                    <i class="fa-solid fa-trash"></i> Reiniciar Día
+                <button class="btn-secondary" onclick="clearSelectedDateSales()">
+                    <i class="fa-solid fa-trash"></i> Borrar Fecha
                 </button>
                 <button class="btn-secondary" onclick="toggleAdminSales()">
                     <i class="fa-solid fa-eye-slash"></i> Ocultar Panel
@@ -965,7 +1025,8 @@
         ];
 
         let cart = [];
-        const SALES_STORAGE_KEY = "jhanks_ventas_dia_v1";
+        const SALES_HISTORY_KEY = "jhanks_historial_ventas_v1";
+        const LEGACY_SALES_KEY = "jhanks_ventas_dia_v1";
         const ADMIN_PIN = "jhonks2026";
 
         function getTodayKey() {
@@ -976,73 +1037,117 @@
             return `${year}-${month}-${day}`;
         }
 
-        function loadDailySales() {
+        function loadSalesHistory() {
             const today = getTodayKey();
+            let history = {};
             try {
-                const raw = localStorage.getItem(SALES_STORAGE_KEY);
-                if (!raw) return { date: today, ordersCount: 0, items: {} };
-                const parsed = JSON.parse(raw);
-                if (parsed.date !== today) {
-                    return { date: today, ordersCount: 0, items: {} };
+                const raw = localStorage.getItem(SALES_HISTORY_KEY);
+                if (raw) {
+                    history = JSON.parse(raw) || {};
+                } else {
+                    const legacyRaw = localStorage.getItem(LEGACY_SALES_KEY);
+                    if (legacyRaw) {
+                        const legacy = JSON.parse(legacyRaw);
+                        if (legacy && legacy.date) {
+                            history[legacy.date] = {
+                                date: legacy.date,
+                                ordersCount: legacy.ordersCount || 0,
+                                items: legacy.items || {}
+                            };
+                        }
+                    }
                 }
-                return parsed;
             } catch (e) {
-                return { date: today, ordersCount: 0, items: {} };
+                history = {};
             }
+
+            if (!history[today]) {
+                history[today] = { date: today, ordersCount: 0, items: {} };
+            }
+            return history;
         }
 
-        let dailySales = loadDailySales();
+        let salesHistory = loadSalesHistory();
+        let selectedSalesDate = getTodayKey();
 
-        function saveDailySales() {
-            localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(dailySales));
+        function saveSalesHistory() {
+            localStorage.setItem(SALES_HISTORY_KEY, JSON.stringify(salesHistory));
+        }
+
+        function ensureTodayBucket() {
+            const today = getTodayKey();
+            if (!salesHistory[today]) {
+                salesHistory[today] = { date: today, ordersCount: 0, items: {} };
+                saveSalesHistory();
+            }
+            return today;
         }
 
         function recordOrderInDailySales(orderItems) {
-            const today = getTodayKey();
-            if (dailySales.date !== today) {
-                dailySales = { date: today, ordersCount: 0, items: {} };
-            }
-            dailySales.ordersCount += 1;
+            const today = ensureTodayBucket();
+            salesHistory[today].ordersCount += 1;
             orderItems.forEach(item => {
-                if (!dailySales.items[item.id]) {
-                    dailySales.items[item.id] = {
+                if (!salesHistory[today].items[item.id]) {
+                    salesHistory[today].items[item.id] = {
                         id: item.id,
                         name: item.name,
                         price: item.price,
                         qty: 0
                     };
                 }
-                dailySales.items[item.id].qty += item.qty;
+                salesHistory[today].items[item.id].qty += item.qty;
             });
-            saveDailySales();
+            selectedSalesDate = today;
+            saveSalesHistory();
+            renderDailySales();
+        }
+
+        function onSelectSalesDate(dateKey) {
+            selectedSalesDate = dateKey;
             renderDailySales();
         }
 
         function renderDailySales() {
-            const today = getTodayKey();
-            if (dailySales.date !== today) {
-                dailySales = { date: today, ordersCount: 0, items: {} };
-                saveDailySales();
+            const today = ensureTodayBucket();
+            if (!salesHistory[selectedSalesDate]) {
+                selectedSalesDate = today;
             }
 
-            const dateLabel = document.getElementById("sales-date-label");
-            if (dateLabel) {
-                dateLabel.textContent = `Fecha: ${dailySales.date} — Productos vendidos, precios y total acumulado`;
+            const dateSelect = document.getElementById("sales-date-select");
+            const sortedDates = Object.keys(salesHistory).sort((a, b) => b.localeCompare(a));
+
+            if (dateSelect) {
+                dateSelect.innerHTML = sortedDates.map(d => {
+                    const label = d === today ? `${d} (Hoy)` : d;
+                    return `<option value="${d}" ${d === selectedSalesDate ? "selected" : ""}>${label}</option>`;
+                }).join("");
             }
 
-            const list = Object.values(dailySales.items);
+            const dayRecord = salesHistory[selectedSalesDate] || { date: selectedSalesDate, ordersCount: 0, items: {} };
+            const list = Object.values(dayRecord.items);
             const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
             const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
 
+            const historyTotalCOP = Object.values(salesHistory).reduce((sumDays, dayObj) => {
+                const dayItems = Object.values(dayObj.items || {});
+                return sumDays + dayItems.reduce((s, it) => s + (it.price * it.qty), 0);
+            }, 0);
+
+            const dateLabel = document.getElementById("sales-date-label");
+            if (dateLabel) {
+                dateLabel.textContent = `Mostrando registro del ${selectedSalesDate} (${sortedDates.length} ${sortedDates.length === 1 ? "día guardado" : "días guardados"})`;
+            }
+
             document.getElementById("daily-units").textContent = totalUnits;
-            document.getElementById("daily-orders").textContent = dailySales.ordersCount;
+            document.getElementById("daily-orders").textContent = dayRecord.ordersCount;
             document.getElementById("daily-total").textContent = formatCOP(totalCOP);
+            document.getElementById("history-total").textContent = formatCOP(historyTotalCOP);
 
             const tbody = document.getElementById("daily-sales-body");
             if (list.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas hoy.</td>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas para esta fecha.</td>
                     </tr>
                 `;
                 return;
@@ -1058,6 +1163,79 @@
             `).join("");
         }
 
+        function exportSalesToExcel() {
+            if (typeof XLSX === "undefined") {
+                alert("No se pudo cargar la librería de Excel. Revisa tu conexión a internet.");
+                return;
+            }
+
+            const dayRecord = salesHistory[selectedSalesDate] || { date: selectedSalesDate, ordersCount: 0, items: {} };
+            const list = Object.values(dayRecord.items);
+
+            if (list.length === 0 && Object.keys(salesHistory).length === 0) {
+                alert("No hay ventas registradas para exportar.");
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
+
+            // Hoja 1: Detalle de la fecha seleccionada
+            const detailRows = list.map(it => ({
+                "Fecha": selectedSalesDate,
+                "Producto": it.name,
+                "Cantidad": it.qty,
+                "Precio Unitario (COP)": it.price,
+                "Subtotal (COP)": it.price * it.qty
+            }));
+
+            const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
+            const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
+
+            detailRows.push({
+                "Fecha": "TOTAL DEL DÍA",
+                "Producto": `${dayRecord.ordersCount} pedidos`,
+                "Cantidad": totalUnits,
+                "Precio Unitario (COP)": "",
+                "Subtotal (COP)": totalCOP
+            });
+
+            const wsDay = XLSX.utils.json_to_sheet(detailRows);
+            wsDay["!cols"] = [{ wch: 16 }, { wch: 36 }, { wch: 12 }, { wch: 22 }, { wch: 20 }];
+            XLSX.utils.book_append_sheet(wb, wsDay, `Ventas_${selectedSalesDate}`);
+
+            // Hoja 2: Resumen histórico de todos los días guardados
+            const sortedDates = Object.keys(salesHistory).sort((a, b) => b.localeCompare(a));
+            const historyRows = sortedDates.map(d => {
+                const rec = salesHistory[d];
+                const itemsArr = Object.values(rec.items || {});
+                const units = itemsArr.reduce((s, it) => s + it.qty, 0);
+                const amount = itemsArr.reduce((s, it) => s + (it.price * it.qty), 0);
+                return {
+                    "Fecha": d,
+                    "Pedidos": rec.ordersCount || 0,
+                    "Ítems Vendidos": units,
+                    "Total Vendido (COP)": amount
+                };
+            });
+
+            const grandTotal = historyRows.reduce((s, r) => s + r["Total Vendido (COP)"], 0);
+            const grandOrders = historyRows.reduce((s, r) => s + r["Pedidos"], 0);
+            const grandUnits = historyRows.reduce((s, r) => s + r["Ítems Vendidos"], 0);
+
+            historyRows.push({
+                "Fecha": "TOTAL HISTÓRICO",
+                "Pedidos": grandOrders,
+                "Ítems Vendidos": grandUnits,
+                "Total Vendido (COP)": grandTotal
+            });
+
+            const wsHistory = XLSX.utils.json_to_sheet(historyRows);
+            wsHistory["!cols"] = [{ wch: 18 }, { wch: 12 }, { wch: 16 }, { wch: 22 }];
+            XLSX.utils.book_append_sheet(wb, wsHistory, "Historial_Por_Fechas");
+
+            XLSX.writeFile(wb, `Ventas-Jhanks-${selectedSalesDate}.xlsx`);
+        }
+
         function toggleAdminSales() {
             const sec = document.getElementById("ventas-dia");
             if (!sec) return;
@@ -1068,7 +1246,7 @@
                 return;
             }
 
-            const pin = prompt("Ingresa la clave de caja para ver el resumen de ventas:");
+            const pin = prompt("Ingresa la clave de caja para ver el historial de ventas:");
             if (pin === ADMIN_PIN) {
                 sec.style.display = "block";
                 renderDailySales();
@@ -1079,17 +1257,18 @@
         }
 
         function sendDailySummaryWhatsApp() {
-            const list = Object.values(dailySales.items);
+            const dayRecord = salesHistory[selectedSalesDate];
+            const list = dayRecord ? Object.values(dayRecord.items) : [];
             if (list.length === 0) {
-                alert("No hay ventas registradas hoy para enviar.");
+                alert("No hay ventas registradas en esta fecha para enviar.");
                 return;
             }
             const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
             const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
 
-            let msg = `📊 *RESUMEN DE VENTAS DEL DÍA — JH@NK´S*\n`;
-            msg += `📅 *Fecha:* ${dailySales.date}\n`;
-            msg += `🧾 *Pedidos:* ${dailySales.ordersCount} | *Ítems:* ${totalUnits}\n`;
+            let msg = `📊 *RESUMEN DE VENTAS — JH@NK´S*\n`;
+            msg += `📅 *Fecha:* ${selectedSalesDate}\n`;
+            msg += `🧾 *Pedidos:* ${dayRecord.ordersCount} | *Ítems:* ${totalUnits}\n`;
             msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
 
             list.forEach(it => {
@@ -1097,17 +1276,24 @@
             });
 
             msg += `\n━━━━━━━━━━━━━━━━━━━━\n`;
-            msg += `💰 *TOTAL VENDIDO HOY: ${formatCOP(totalCOP)}*`;
+            msg += `💰 *TOTAL VENDIDO: ${formatCOP(totalCOP)}*`;
 
             const phone = "573108159422";
             const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
             window.open(url, "_blank", "noopener,noreferrer");
         }
 
-        function clearDailySales() {
-            if (!confirm("¿Seguro que deseas reiniciar el resumen de ventas de hoy?")) return;
-            dailySales = { date: getTodayKey(), ordersCount: 0, items: {} };
-            saveDailySales();
+        function clearSelectedDateSales() {
+            if (!confirm(`¿Seguro que deseas borrar las ventas registradas del ${selectedSalesDate}?`)) return;
+            const today = getTodayKey();
+            if (selectedSalesDate === today) {
+                salesHistory[today] = { date: today, ordersCount: 0, items: {} };
+            } else {
+                delete salesHistory[selectedSalesDate];
+                selectedSalesDate = today;
+                ensureTodayBucket();
+            }
+            saveSalesHistory();
             renderDailySales();
         }
 

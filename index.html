@@ -1189,6 +1189,108 @@
         const JHANKS_LAT = 1.1900992015953358;
         const JHANKS_LNG = -77.26167871410921;
 
+        // FORMATEADORES DE NOMBRE Y DIRECCIÓN
+        function formatClientName(rawValue, trimTrailing = true) {
+            if (!rawValue) return "";
+            const lowercaseWords = new Set(["de", "del", "la", "las", "los", "y", "e", "san", "santa"]);
+            const normalized = trimTrailing
+                ? rawValue.trim().replace(/\s+/g, " ")
+                : rawValue.replace(/^\s+/, "").replace(/\s{2,}/g, " ");
+
+            return normalized
+                .split(" ")
+                .map((word, idx) => {
+                    if (!word) return "";
+                    const lower = word.toLocaleLowerCase("es-CO");
+                    if (idx > 0 && lowercaseWords.has(lower)) {
+                        return lower;
+                    }
+                    return lower.charAt(0).toLocaleUpperCase("es-CO") + lower.slice(1);
+                })
+                .join(" ");
+        }
+
+        function formatClientAddress(rawValue, trimTrailing = true) {
+            if (!rawValue) return "";
+            const addrAbbreviations = {
+                "cl": "Calle",
+                "cll": "Calle",
+                "calle": "Calle",
+                "cra": "Carrera",
+                "cr": "Carrera",
+                "kr": "Carrera",
+                "carrera": "Carrera",
+                "av": "Av.",
+                "ave": "Av.",
+                "avenida": "Av.",
+                "diag": "Diagonal",
+                "dg": "Diagonal",
+                "diagonal": "Diagonal",
+                "tv": "Transversal",
+                "transv": "Transversal",
+                "transversal": "Transversal",
+                "mz": "Mz.",
+                "manzana": "Mz.",
+                "apto": "Apto.",
+                "apartamento": "Apto.",
+                "int": "Int.",
+                "interior": "Int.",
+                "b": "Barrio",
+                "bo": "Barrio",
+                "br": "Barrio",
+                "barrio": "Barrio",
+                "n": "N°",
+                "no": "N°",
+                "nro": "N°",
+                "num": "N°"
+            };
+            const lowercaseConnectors = new Set(["de", "del", "la", "las", "los", "y", "e", "al"]);
+
+            let normalized = trimTrailing
+                ? rawValue.trim().replace(/\s+/g, " ")
+                : rawValue.replace(/^\s+/, "").replace(/\s{2,}/g, " ");
+
+            normalized = normalized.replace(/\s*#\s*/g, " # ");
+            normalized = normalized.replace(/\s*-\s*/g, "-");
+            normalized = normalized.replace(/\s+/g, " ");
+            if (trimTrailing) normalized = normalized.trim();
+
+            return normalized
+                .split(" ")
+                .map((token, idx) => {
+                    if (!token) return "";
+                    if (token === "#" || /^\d+[a-zA-Z0-9-]*$/.test(token)) {
+                        return token.toUpperCase();
+                    }
+                    const cleanKey = token.replace(/\.+$/, "").toLocaleLowerCase("es-CO");
+                    if (addrAbbreviations[cleanKey]) {
+                        return addrAbbreviations[cleanKey];
+                    }
+                    if (idx > 0 && lowercaseConnectors.has(cleanKey)) {
+                        return cleanKey;
+                    }
+                    return cleanKey.charAt(0).toLocaleUpperCase("es-CO") + cleanKey.slice(1);
+                })
+                .join(" ");
+        }
+
+        function attachAddressAndNameFormatters() {
+            const nameInput = document.getElementById("client-name");
+            const addressInput = document.getElementById("client-address");
+
+            if (nameInput) {
+                nameInput.addEventListener("blur", () => {
+                    nameInput.value = formatClientName(nameInput.value, true);
+                });
+            }
+
+            if (addressInput) {
+                addressInput.addEventListener("blur", () => {
+                    addressInput.value = formatClientAddress(addressInput.value, true);
+                });
+            }
+        }
+
         // ENFOCAR UBICACIÓN EXACTA EN EL MAPA CON EFECTO RADAR
         function enfocarUbicacionEnMapa() {
             const mapContainer = document.getElementById("map-container");
@@ -1599,14 +1701,20 @@
             document.getElementById("cart-overlay").classList.toggle("open");
         }
 
-        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL + VACIADO DE CARRITO)
+        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL + NOMBRE Y DIRECCIÓN FORMATEADOS)
         function sendWhatsApp() {
             if (cart.length === 0) {
                 alert("Tu carrito está vacío. Agrega productos antes de enviar el pedido.");
                 return;
             }
-            const name = document.getElementById("client-name").value.trim();
-            const address = document.getElementById("client-address").value.trim();
+            const nameInput = document.getElementById("client-name");
+            const addressInput = document.getElementById("client-address");
+
+            const name = formatClientName(nameInput.value, true);
+            const address = formatClientAddress(addressInput.value, true);
+
+            nameInput.value = name;
+            addressInput.value = address;
 
             if (!name || !address) {
                 alert("Por favor ingresa tu nombre y dirección de entrega.");
@@ -1638,7 +1746,6 @@
 
             recordOrderInDailySales(cart);
 
-            // Vaciar carrito y actualizar interfaz inmediatamente para evitar reenvíos duplicados
             cart = [];
             updateCartUI(true);
 
@@ -1672,6 +1779,7 @@
         // INICIALIZAR Y ANIMACIONES GSAP
         renderMenu();
         renderDailySales();
+        attachAddressAndNameFormatters();
 
         gsap.registerPlugin(ScrollTrigger);
         gsap.utils.toArray(".gs-reveal").forEach(elem => {

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jh@nk´s Comidas Rápidas | Pasto</title>
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librería QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- GSAP Animaciones -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #141418;
+            --bg-glass: rgba(20, 20, 24, 0.8);
+            --accent: #ff5e00;
+            --accent-hover: #ff7b2e;
+            --text-main: #f4f4f6;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-icon {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.6rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            border-radius: 50%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8rem 5% 4rem;
+            position: relative;
+            background: radial-gradient(circle at 80% 30%, rgba(255, 94, 0, 0.12), transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            line-height: 1.05;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 94, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-main);
+        }
+
+        .hero-visual {
+            position: relative;
+            width: 45%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            border: 1px solid var(--border);
+            object-fit: cover;
+            aspect-ratio: 1/1;
+        }
+
+        /* SECCIONES GENERALES */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* FILTROS DE CARTA INTERACTIVA */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* GRID DE PRODUCTOS */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 94, 0, 0.4);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 1.2rem;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .add-btn {
+            background: rgba(255, 94, 0, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(255, 94, 0, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* SECCIÓN QR INTERACTIVA */
+        .qr-section {
+            background: var(--bg-card);
+            border-radius: 28px;
+            border: 1px solid var(--border);
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .qr-text {
+            max-width: 550px;
+        }
+
+        .qr-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .qr-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .qr-box {
+            background: #fff;
+            padding: 1.2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .qr-box span {
+            display: block;
+            color: #0a0a0c;
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-top: 0.6rem;
+        }
+
+        /* UBICACIÓN Y MAPA */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .location-info {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-item i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-top: 4px;
+        }
+
+        .info-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: 0;
+            filter: invert(90%) hue-rotate(180deg);
+        }
+
+        /* BOTÓN FLOTANTE DE WHATSAPP */
+        .wa-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: #07190e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            text-decoration: none;
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
+            z-index: 1500;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 16px 34px rgba(37, 211, 102, 0.5);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* DRAWER CARRITO LATERAL */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .cart-overlay.open {
+            display: flex;
+        }
+
+        .cart-drawer {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            height: 100%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1.2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-dark);
+            padding: 0.9rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .qty-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .cart-form {
+            border-top: 1px solid var(--border);
+            padding-top: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .cart-form input {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .cart-form input:focus {
+            border-color: var(--accent);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+
+        @media (max-width: 900px) {
+            nav ul { display: none; }
+            .hero { flex-direction: column; text-align: center; padding-top: 7rem; }
+            .hero-btns { justify-content: center; }
+            .hero-visual { width: 85%; margin-top: 2.5rem; }
+            .location-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <a href="#" class="logo">Jh@nk´s<span>.</span></a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#carta">Carta Interactiva</a></li>
+                <li><a href="#qr">Código QR</a></li>
+                <li><a href="#ubicacion">Cómo Llegar</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="btn-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Pedido</span>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content gs-reveal">
+            <div class="badge-status">
+                <span class="dot"></span> Abierto hoy: 8:00 AM - 9:00 PM
+            </div>
+            <h1>Sabor brutal en cada <span>bocado.</span></h1>
+            <p>En <strong>Jh@nk´s Comidas Rápidas</strong> preparamos hamburguesas artesanales, nuestro famoso Guacamolaso, salchipapas cargadas y pizzas de todos los sabores en el corazón de Pasto.</p>
+            <div class="hero-btns">
+                <a href="#carta" class="btn-primary"><i class="fa-solid fa-utensils"></i> Ver Carta y Pedir</a>
+                <a href="#ubicacion" class="btn-secondary"><i class="fa-solid fa-location-dot"></i> Cómo Llegar</a>
+            </div>
+        </div>
+        <div class="hero-visual gs-reveal">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Hamburguesa Jh@nk´s">
+        </div>
+    </section>
+
+    <!-- CARTA INTERACTIVA -->
+    <section id="carta">
+        <div class="section-header gs-reveal">
+            <h2>Nuestra Carta Interactiva</h2>
+            <p>Filtra por categoría, arma tu pedido y envíalo directo a nuestro WhatsApp</p>
+        </div>
+
+        <div class="filters gs-reveal">
+            <button class="filter-btn active" onclick="filterMenu('todos', this)">Todo</button>
+            <button class="filter-btn" onclick="filterMenu('hamburguesas', this)">Hamburguesas</button>
+            <button class="filter-btn" onclick="filterMenu('especiales', this)">Guacamolaso & Papas</button>
+            <button class="filter-btn" onclick="filterMenu('pizzas', this)">Pizzas</button>
+            <button class="filter-btn" onclick="filterMenu('bebidas', this)">Bebidas</button>
+            <button class="filter-btn" onclick="filterMenu('desayunos', this)">Desayunos</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <!-- Renderizado dinámico con JS -->
+        </div>
+    </section>
+
+    <!-- CÓDIGO QR PARA MESAS / COMPARTIR -->
+    <section id="qr">
+        <div class="qr-section gs-reveal">
+            <div class="qr-text">
+                <h3>Escanea nuestra Carta Digital</h3>
+                <p>¿Estás en el local o quieres compartir nuestro menú con tus amigos? Escanea este código QR con la cámara de tu celular para abrir la carta interactiva al instante y hacer tu pedido sin esperar.</p>
+                <button class="btn-primary" onclick="downloadQR()"><i class="fa-solid fa-download"></i> Descargar QR para Imprimir</button>
+            </div>
+            <div class="qr-box">
+                <div id="qrcode"></div>
+                <span>JH@NK´S COMIDAS RÁPIDAS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN Y CÓMO LLEGAR -->
+    <section id="ubicacion">
+        <div class="section-header gs-reveal">
+            <h2>Ubicación & Horarios</h2>
+            <p>Visítanos en nuestro punto físico o pide tu domicilio en Pasto</p>
+        </div>
+
+        <div class="location-grid gs-reveal">
+            <div class="location-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Dirección</h4>
+                        <p>Diagonal 16D # 11E-15, Barrio El Rosario<br>Pasto - Nariño, Colombia</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Horario de Atención</h4>
+                        <p>Todos los días (Lunes a Domingo)<br>8:00 AM a 9:00 PM</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div>
+                        <h4>Domicilios Directos</h4>
+                        <p>+57 310 815 9422</p>
+                    </div>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Diagonal+16d+11e+15+Barrio+El+Rosario+Pasto+Narino" target="_blank" rel="noopener noreferrer" class="btn-primary" style="justify-content: center;">
+                    <i class="fa-solid fa-route"></i> Abrir Ruta en Google Maps
+                </a>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Barrio%20El%20Rosario,%20Pasto,%20Narino&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <strong>Jh@nk´s Comidas Rápidas</strong> — Diagonal 16D # 11E-15, Barrio El Rosario, Pasto, Nariño.</p>
+    </footer>
+
+    <!-- CARRITO LATERAL -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>Tu Pedido</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>
+            </div>
+            <div class="cart-form">
+                <input type="text" id="client-name" placeholder="Tu nombre completo" required>
+                <input type="text" id="client-address" placeholder="Dirección / Barrio (o 'Recoger en local')" required>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">$0</span>
+                </div>
+                <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="sendWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/573108159422?text=Hola%20Jh@nk´s,%20quiero%20hacer%20un%20pedido"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="wa-float"
+       aria-label="Pedir por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // BASE DE DATOS DE PRODUCTOS (Precios en COP)
+        const products = [
+            { id: 1, name: "Hamburguesa Jh@nk´s Especial", cat: "hamburguesas", price: 18500, desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "Hamburguesa Clásica", cat: "hamburguesas", price: 13000, desc: "Carne 100% res a la parrilla, queso mozzarella, tomate, lechuga y salsas.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "El Guacamolaso", cat: "especiales", price: 16000, desc: "Nuestra especialidad: base crujiente cargada de guacamole fresco de la casa, carne desmechada, pico de gallo y queso fundido.", img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Salchipapa Suprema", cat: "especiales", price: 15000, desc: "Papa criolla y francesa, salchicha ranchera, pollo desmechado, queso gratinado y maicitos.", img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "Choripapa Santarrosana", cat: "especiales", price: 14500, desc: "Chorizo artesanal dorado, papas a la francesa crujientes, chimichurri de la casa y queso.", img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "Pizza Hawaiana / Carnes / Pollo", cat: "pizzas", price: 24000, desc: "Masa artesanal crocante. Elige el sabor que prefieras (Hawaiana, Carnes, Pollo con Champiñones, Pepperoni o Mixta).", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "Porción de Pizza (Todos los sabores)", cat: "pizzas", price: 7500, desc: "Porción personal recién horneada con extra queso mozzarella.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "Gaseosas / Jugos Naturales / Cervezas", cat: "bebidas", price: 4500, desc: "Variedad de bebidas frías: Coca-Cola, Postobón, jugos en agua o leche y cervezas nacionales.", img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" },
+            // BASE DE DATOS DE PRODUCTOS (Precios en COP)
+        
+            { id: 1, name: "Hamburguesa Jh@nk´s Especial", cat: "hamburguesas", price: 18500, desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "Hamburguesa Clásica", cat: "hamburguesas", price: 13000, desc: "Carne 100% res a la parrilla, queso mozzarella, tomate, lechuga y salsas.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "El Guacamolaso", cat: "especiales", price: 16000, desc: "Nuestra especialidad: base crujiente cargada de guacamole fresco de la casa, carne desmechada, pico de gallo y queso fundido.", img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Salchipapa Suprema", cat: "especiales", price: 15000, desc: "Papa criolla y francesa, salchicha ranchera, pollo desmechado, queso gratinado y maicitos.", img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "Choripapa Santarrosana", cat: "especiales", price: 14500, desc: "Chorizo artesanal dorado, papas a la francesa crujientes, chimichurri de la casa y queso.", img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "Pizza Hawaiana / Carnes / Pollo", cat: "pizzas", price: 24000, desc: "Masa artesanal crocante. Elige el sabor que prefieras (Hawaiana, Carnes, Pollo con Champiñones, Pepperoni o Mixta).", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "Porción de Pizza (Todos los sabores)", cat: "pizzas", price: 7500, desc: "Porción personal recién horneada con extra queso mozzarella.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "Gaseosas / Jugos Naturales / Cervezas", cat: "bebidas", price: 4500, desc: "Variedad de bebidas frías: Coca-Cola, Postobón, jugos en agua o leche y cervezas nacionales.", img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" },
+            // Nuevos productos agregados respetando coma, id único y categoría válida:
+            { id: 9, name: "Doble Carne Tocineta", cat: "hamburguesas", price: 21000, desc: "Doble porción de carne de res, doble queso cheddar y tocineta crocante.", img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "Limonada de Coco", cat: "bebidas", price: 7000, desc: "Refrescante limonada natural cremosa con coco.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
+
+            {
+              id: 11,
+              name: "Hamburguesa Triple carne",
+              cat: "hamburguesas",
+              price: 21500,
+              desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.",
+              img: "./images/hamburguesa-triple.png"
+           },
+
+            {
+              id: 11,
+              name: "Hamburguesa Triple carne",
+              cat: "hamburguesas",
+              price: 21500,
+              desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.",
+              img: "./images/hamburguesa-triple.png"
+           }  
+            
+        ];
+
+        let cart = [];
+
+        // FORMATEAR MONEDA COP
+        const formatCOP = (val) => "$" + val.toLocaleString("es-CO");
+
+        // RENDERIZAR MENÚ
+        function renderMenu(category = "todos") {
+            const container = document.getElementById("menu-container");
+            container.innerHTML = "";
+            const filtered = category === "todos" ? products : products.filter(p => p.cat === category);
+
+            filtered.forEach(prod => {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <img src="${prod.img}" alt="${prod.name}" class="product-img">
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">${prod.cat}</div>
+                                <h3 class="product-title">${prod.name}</h3>
+                                <p class="product-desc">${prod.desc}</p>
+                            </div>
+                            <div class="product-footer">
+                                <span class="price">${formatCOP(prod.price)}</span>
+                                <button class="add-btn" onclick="addToCart(${prod.id})">
+                                    <i class="fa-solid fa-plus"></i> Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // FILTRAR CATEGORÍA
+        function filterMenu(cat, btn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderMenu(cat);
+        }
+
+        // CARRITO FUNCIONES
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            const index = cart.findIndex(c => c.id === id);
+            if (index > -1) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const itemsContainer = document.getElementById("cart-items");
+            const countBadge = document.getElementById("cart-count");
+            const totalEl = document.getElementById("cart-total");
+
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            countBadge.textContent = totalQty;
+            totalEl.textContent = formatCOP(totalPrice);
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>`;
+                return;
+            }
+
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div>
+                        <h4 style="font-size: 0.95rem;">${item.name}</h4>
+                        <span style="color: var(--accent); font-weight: 600; font-size: 0.85rem;">${formatCOP(item.price * item.qty)}</span>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleCart() {
+            document.getElementById("cart-overlay").classList.toggle("open");
+        }
+
+        // ENVIAR PEDIDO A WHATSAPP
+        function sendWhatsApp() {
+            if (cart.length === 0) {
+                alert("Agrega productos a tu carrito antes de enviar el pedido.");
+                return;
+            }
+            const name = document.getElementById("client-name").value.trim();
+            const address = document.getElementById("client-address").value.trim();
+
+            if (!name || !address) {
+                alert("Por favor ingresa tu nombre y dirección de entrega.");
+                return;
+            }
+
+            let message = `*NUEVO PEDIDO - JH@NK´S COMIDAS RÁPIDAS*\n\n`;
+            message += `*Cliente:* ${name}\n`;
+            message += `*Entrega:* ${address}\n\n`;
+            message += `*Detalle del pedido:*\n`;
+
+            cart.forEach(item => {
+                message += `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})\n`;
+            });
+
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            message += `\n*TOTAL A PAGAR: ${formatCOP(total)}*`;
+
+            const phone = "573108159422";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // GENERAR CÓDIGO QR
+        const currentUrl = window.location.href;
+        const qrContainer = document.getElementById("qrcode");
+        new QRCode(qrContainer, {
+            text: currentUrl,
+            width: 170,
+            height: 170,
+            colorDark: "#0a0a0c",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        function downloadQR() {
+            const img = qrContainer.querySelector("img");
+            if (img) {
+                const link = document.createElement("a");
+                link.href = img.src;
+                link.download = "QR-Carta-Jhanks.png";
+                link.click();
+            }
+        }
+
+        // INICIALIZAR Y ANIMACIONES GSAP
+        renderMenu();
+
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray(".gs-reveal").forEach(elem => {
+            gsap.fromTo(elem, 
+                { opacity: 0, y: 30 }, 
+                { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.8, 
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 85%"
+                    }
+                }
+            );
+        });
+    </script>
+</body>
+</html>

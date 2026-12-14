@@ -893,6 +893,12 @@
             gap: 0.8rem;
         }
 
+        .cart-customer-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
         .cart-form input {
             background: var(--bg-dark);
             border: 1px solid var(--border);
@@ -1161,14 +1167,16 @@
             <div class="cart-items" id="cart-items">
                 <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>
             </div>
-            <div class="cart-form">
-                <input type="text" id="client-name" placeholder="Tu nombre completo" required>
-                <input type="text" id="client-address" placeholder="Dirección / Barrio (o 'Recoger en local')" required>
+            <div class="cart-form" id="cart-form">
+                <div class="cart-customer-fields" id="cart-customer-fields">
+                    <input type="text" id="client-name" placeholder="Tu nombre completo" required>
+                    <input type="text" id="client-address" placeholder="Dirección / Barrio (o 'Recoger en local')" required>
+                </div>
                 <div class="cart-total">
                     <span>Total:</span>
                     <span id="cart-total">$0</span>
                 </div>
-                <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="sendWhatsApp()">
+                <button class="btn-primary" id="btn-send-wa" style="width: 100%; justify-content: center;" onclick="sendWhatsApp()">
                     <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
                 </button>
             </div>
@@ -1190,14 +1198,12 @@
         const JHANKS_LNG = -77.26167871410921;
 
         // FORMATEADORES DE NOMBRE Y DIRECCIÓN
-        function formatClientName(rawValue, trimTrailing = true) {
+        function formatClientName(rawValue) {
             if (!rawValue) return "";
             const lowercaseWords = new Set(["de", "del", "la", "las", "los", "y", "e", "san", "santa"]);
-            const normalized = trimTrailing
-                ? rawValue.trim().replace(/\s+/g, " ")
-                : rawValue.replace(/^\s+/, "").replace(/\s{2,}/g, " ");
-
-            return normalized
+            return rawValue
+                .trim()
+                .replace(/\s+/g, " ")
                 .split(" ")
                 .map((word, idx) => {
                     if (!word) return "";
@@ -1210,7 +1216,7 @@
                 .join(" ");
         }
 
-        function formatClientAddress(rawValue, trimTrailing = true) {
+        function formatClientAddress(rawValue) {
             if (!rawValue) return "";
             const addrAbbreviations = {
                 "cl": "Calle",
@@ -1246,14 +1252,11 @@
             };
             const lowercaseConnectors = new Set(["de", "del", "la", "las", "los", "y", "e", "al"]);
 
-            let normalized = trimTrailing
-                ? rawValue.trim().replace(/\s+/g, " ")
-                : rawValue.replace(/^\s+/, "").replace(/\s{2,}/g, " ");
-
-            normalized = normalized.replace(/\s*#\s*/g, " # ");
-            normalized = normalized.replace(/\s*-\s*/g, "-");
-            normalized = normalized.replace(/\s+/g, " ");
-            if (trimTrailing) normalized = normalized.trim();
+            const normalized = rawValue
+                .trim()
+                .replace(/\s*#\s*/g, " # ")
+                .replace(/\s*-\s*/g, "-")
+                .replace(/\s+/g, " ");
 
             return normalized
                 .split(" ")
@@ -1280,13 +1283,13 @@
 
             if (nameInput) {
                 nameInput.addEventListener("blur", () => {
-                    nameInput.value = formatClientName(nameInput.value, true);
+                    nameInput.value = formatClientName(nameInput.value);
                 });
             }
 
             if (addressInput) {
                 addressInput.addEventListener("blur", () => {
-                    addressInput.value = formatClientAddress(addressInput.value, true);
+                    addressInput.value = formatClientAddress(addressInput.value);
                 });
             }
         }
@@ -1329,6 +1332,7 @@
         ];
 
         let cart = [];
+        let orderJustCompleted = false;
         const SALES_HISTORY_KEY = "jhanks_historial_ventas_v1";
         const LEGACY_SALES_KEY = "jhanks_ventas_dia_v1";
         const ADMIN_PIN = "jhonks2026";
@@ -1646,6 +1650,7 @@
             } else {
                 cart.push({ ...item, qty: 1 });
             }
+            orderJustCompleted = false;
             updateCartUI();
         }
 
@@ -1659,10 +1664,19 @@
         }
 
         function updateCartUI(justSent = false) {
+            if (justSent) {
+                orderJustCompleted = true;
+            } else if (cart.length > 0) {
+                orderJustCompleted = false;
+            }
+
             const itemsContainer = document.getElementById("cart-items");
             const countBadge = document.getElementById("cart-count");
             const totalEl = document.getElementById("cart-total");
-            const waBtn = document.querySelector(".cart-form .btn-primary");
+            const waBtn = document.getElementById("btn-send-wa");
+            const customerFields = document.getElementById("cart-customer-fields");
+            const nameInput = document.getElementById("client-name");
+            const addressInput = document.getElementById("client-address");
 
             const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
             const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
@@ -1672,10 +1686,18 @@
 
             if (waBtn) {
                 waBtn.classList.toggle("btn-wa-titilar", totalQty > 0);
+                waBtn.style.display = totalQty > 0 ? "inline-flex" : "none";
+            }
+
+            if (customerFields) {
+                customerFields.style.display = totalQty > 0 ? "flex" : "none";
             }
 
             if (cart.length === 0) {
-                const sentNotice = justSent
+                if (nameInput) nameInput.value = "";
+                if (addressInput) addressInput.value = "";
+
+                const sentNotice = orderJustCompleted
                     ? `<div class="order-sent-banner"><i class="fa-solid fa-circle-check"></i> <strong>¡Pedido enviado a WhatsApp!</strong><br>Si deseas pedir algo más, agrégalo desde la carta.</div>`
                     : "";
                 itemsContainer.innerHTML = `${sentNotice}<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>`;
@@ -1699,9 +1721,10 @@
 
         function toggleCart() {
             document.getElementById("cart-overlay").classList.toggle("open");
+            updateCartUI();
         }
 
-        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL + NOMBRE Y DIRECCIÓN FORMATEADOS)
+        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL + VACIADO DE CARRITO + OCULTAR CAMPOS)
         function sendWhatsApp() {
             if (cart.length === 0) {
                 alert("Tu carrito está vacío. Agrega productos antes de enviar el pedido.");
@@ -1710,8 +1733,8 @@
             const nameInput = document.getElementById("client-name");
             const addressInput = document.getElementById("client-address");
 
-            const name = formatClientName(nameInput.value, true);
-            const address = formatClientAddress(addressInput.value, true);
+            const name = formatClientName(nameInput.value);
+            const address = formatClientAddress(addressInput.value);
 
             nameInput.value = name;
             addressInput.value = address;
@@ -1780,6 +1803,7 @@
         renderMenu();
         renderDailySales();
         attachAddressAndNameFormatters();
+        updateCartUI();
 
         gsap.registerPlugin(ScrollTrigger);
         gsap.utils.toArray(".gs-reveal").forEach(elem => {

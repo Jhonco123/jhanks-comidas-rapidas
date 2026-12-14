@@ -502,6 +502,10 @@
             text-align: center;
             color: var(--text-muted);
             font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
         }
 
         /* DRAWER CARRITO LATERAL */
@@ -630,6 +634,7 @@
                 <li><a href="#carta">Carta Interactiva</a></li>
                 <li><a href="#qr">Código QR</a></li>
                 <li><a href="#ubicacion">Cómo Llegar</a></li>
+                <li><a href="digital.html">Tarjeta Digital</a></li>
             </ul>
         </nav>
         <div class="nav-actions">
@@ -652,6 +657,7 @@
             <div class="hero-btns">
                 <a href="#carta" class="btn-primary"><i class="fa-solid fa-utensils"></i> Ver Carta y Pedir</a>
                 <a href="#ubicacion" class="btn-secondary"><i class="fa-solid fa-location-dot"></i> Cómo Llegar</a>
+                <a href="digital.html" class="btn-secondary"><i class="fa-solid fa-id-card"></i> Tarjeta Digital</a>
             </div>
         </div>
         <div class="hero-visual gs-reveal">
@@ -740,6 +746,7 @@
 
     <!-- FOOTER -->
     <footer>
+        <a href="digital.html" class="btn-secondary"><i class="fa-solid fa-id-card"></i> Ver Tarjeta Digital</a>
         <p>© 2026 <strong>Jh@nk´s Comidas Rápidas</strong> — Diagonal 16D # 11E-15, Barrio El Rosario, Pasto, Nariño.</p>
     </footer>
 
@@ -787,38 +794,10 @@
             { id: 6, name: "Pizza Hawaiana / Carnes / Pollo", cat: "pizzas", price: 24000, desc: "Masa artesanal crocante. Elige el sabor que prefieras (Hawaiana, Carnes, Pollo con Champiñones, Pepperoni o Mixta).", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
             { id: 7, name: "Porción de Pizza (Todos los sabores)", cat: "pizzas", price: 7500, desc: "Porción personal recién horneada con extra queso mozzarella.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
             { id: 8, name: "Gaseosas / Jugos Naturales / Cervezas", cat: "bebidas", price: 4500, desc: "Variedad de bebidas frías: Coca-Cola, Postobón, jugos en agua o leche y cervezas nacionales.", img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" },
-            // BASE DE DATOS DE PRODUCTOS (Precios en COP)
-        
-            { id: 1, name: "Hamburguesa Jh@nk´s Especial", cat: "hamburguesas", price: 18500, desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
-            { id: 2, name: "Hamburguesa Clásica", cat: "hamburguesas", price: 13000, desc: "Carne 100% res a la parrilla, queso mozzarella, tomate, lechuga y salsas.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" },
-            { id: 3, name: "El Guacamolaso", cat: "especiales", price: 16000, desc: "Nuestra especialidad: base crujiente cargada de guacamole fresco de la casa, carne desmechada, pico de gallo y queso fundido.", img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" },
-            { id: 4, name: "Salchipapa Suprema", cat: "especiales", price: 15000, desc: "Papa criolla y francesa, salchicha ranchera, pollo desmechado, queso gratinado y maicitos.", img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=600&q=80" },
-            { id: 5, name: "Choripapa Santarrosana", cat: "especiales", price: 14500, desc: "Chorizo artesanal dorado, papas a la francesa crujientes, chimichurri de la casa y queso.", img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=600&q=80" },
-            { id: 6, name: "Pizza Hawaiana / Carnes / Pollo", cat: "pizzas", price: 24000, desc: "Masa artesanal crocante. Elige el sabor que prefieras (Hawaiana, Carnes, Pollo con Champiñones, Pepperoni o Mixta).", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" },
-            { id: 7, name: "Porción de Pizza (Todos los sabores)", cat: "pizzas", price: 7500, desc: "Porción personal recién horneada con extra queso mozzarella.", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" },
-            { id: 8, name: "Gaseosas / Jugos Naturales / Cervezas", cat: "bebidas", price: 4500, desc: "Variedad de bebidas frías: Coca-Cola, Postobón, jugos en agua o leche y cervezas nacionales.", img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" },
-            // Nuevos productos agregados respetando coma, id único y categoría válida:
             { id: 9, name: "Doble Carne Tocineta", cat: "hamburguesas", price: 21000, desc: "Doble porción de carne de res, doble queso cheddar y tocineta crocante.", img: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=600&q=80" },
             { id: 10, name: "Limonada de Coco", cat: "bebidas", price: 7000, desc: "Refrescante limonada natural cremosa con coco.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
-
-            {
-              id: 11,
-              name: "Hamburguesa Triple carne",
-              cat: "hamburguesas",
-              price: 21500,
-              desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.",
-              img: "./images/hamburguesa-triple.png"
-           },
-
-            {
-              id: 11,
-              name: "Hamburguesa Triple carne",
-              cat: "hamburguesas",
-              price: 21500,
-              desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.",
-              img: "./images/hamburguesa-triple.png"
-           }  
-            
+            { id: 11, name: "Hamburguesa Triple Carne", cat: "hamburguesas", price: 21500, desc: "Triple carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.", img: "./images/hamburguesa-triple.png" },
+            { id: 12, name: "Desayuno Especial de la Casa", cat: "desayunos", price: 11000, desc: "Disponible desde las 8:00 AM con bebida caliente, huevos al gusto y acompañamiento.", img: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=600&q=80" }
         ];
 
         let cart = [];
@@ -991,5 +970,4 @@
         });
     </script>
 </body>
-<footer><a href="tarjeta.html" class="btn-secondary">Tarjeta Digital</a></footer>
 </html>

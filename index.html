@@ -377,6 +377,78 @@
             color: #fff;
         }
 
+        /* RESUMEN DE VENTAS DEL DÍA */
+        .sales-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+        }
+
+        .sales-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .sales-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.8rem 1.2rem;
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-box strong {
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        .sales-table-wrap {
+            overflow-x: auto;
+        }
+
+        table.sales-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        table.sales-table th,
+        table.sales-table td {
+            padding: 0.85rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table.sales-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .sales-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
         /* SECCIÓN QR INTERACTIVA */
         .qr-section {
             background: var(--bg-card);
@@ -654,6 +726,7 @@
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#carta">Carta Interactiva</a></li>
+                <li><a href="#ventas-dia">Ventas del Día</a></li>
                 <li><a href="#qr">Código QR</a></li>
                 <li><a href="#ubicacion">Cómo Llegar</a></li>
                 <li><a href="digital.html">Tarjeta Digital</a></li>
@@ -705,6 +778,60 @@
 
         <div class="menu-grid" id="menu-container">
             <!-- Renderizado dinámico con JS -->
+        </div>
+    </section>
+
+    <!-- RESUMEN DE VENTAS DEL DÍA -->
+    <section id="ventas-dia">
+        <div class="section-header gs-reveal">
+            <h2>Resumen de Ventas del Día</h2>
+            <p id="sales-date-label">Control de productos vendidos, precios y total acumulado</p>
+        </div>
+
+        <div class="sales-card gs-reveal">
+            <div class="sales-top">
+                <div class="sales-stats">
+                    <div class="stat-box">
+                        <span>Productos Vendidos</span>
+                        <strong id="daily-units">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Pedidos del Día</span>
+                        <strong id="daily-orders">0</strong>
+                    </div>
+                    <div class="stat-box">
+                        <span>Total Vendido Hoy</span>
+                        <strong id="daily-total">$0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sales-table-wrap">
+                <table class="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Cant.</th>
+                            <th>Precio Unit.</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="daily-sales-body">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas hoy.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sales-actions">
+                <button class="btn-primary" onclick="sendDailySummaryWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Enviar Cierre por WhatsApp
+                </button>
+                <button class="btn-secondary" onclick="clearDailySales()">
+                    <i class="fa-solid fa-trash"></i> Reiniciar Día
+                </button>
+            </div>
         </div>
     </section>
 
@@ -823,6 +950,130 @@
         ];
 
         let cart = [];
+        const SALES_STORAGE_KEY = "jhanks_ventas_dia_v1";
+
+        function getTodayKey() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, "0");
+            const day = String(d.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        function loadDailySales() {
+            const today = getTodayKey();
+            try {
+                const raw = localStorage.getItem(SALES_STORAGE_KEY);
+                if (!raw) return { date: today, ordersCount: 0, items: {} };
+                const parsed = JSON.parse(raw);
+                if (parsed.date !== today) {
+                    return { date: today, ordersCount: 0, items: {} };
+                }
+                return parsed;
+            } catch (e) {
+                return { date: today, ordersCount: 0, items: {} };
+            }
+        }
+
+        let dailySales = loadDailySales();
+
+        function saveDailySales() {
+            localStorage.setItem(SALES_STORAGE_KEY, JSON.stringify(dailySales));
+        }
+
+        function recordOrderInDailySales(orderItems) {
+            const today = getTodayKey();
+            if (dailySales.date !== today) {
+                dailySales = { date: today, ordersCount: 0, items: {} };
+            }
+            dailySales.ordersCount += 1;
+            orderItems.forEach(item => {
+                if (!dailySales.items[item.id]) {
+                    dailySales.items[item.id] = {
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        qty: 0
+                    };
+                }
+                dailySales.items[item.id].qty += item.qty;
+            });
+            saveDailySales();
+            renderDailySales();
+        }
+
+        function renderDailySales() {
+            const today = getTodayKey();
+            if (dailySales.date !== today) {
+                dailySales = { date: today, ordersCount: 0, items: {} };
+                saveDailySales();
+            }
+
+            const dateLabel = document.getElementById("sales-date-label");
+            if (dateLabel) {
+                dateLabel.textContent = `Fecha: ${dailySales.date} — Productos vendidos, precios y total acumulado`;
+            }
+
+            const list = Object.values(dailySales.items);
+            const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
+            const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
+
+            document.getElementById("daily-units").textContent = totalUnits;
+            document.getElementById("daily-orders").textContent = dailySales.ordersCount;
+            document.getElementById("daily-total").textContent = formatCOP(totalCOP);
+
+            const tbody = document.getElementById("daily-sales-body");
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas hoy.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = list.map(it => `
+                <tr>
+                    <td><strong>${it.name}</strong></td>
+                    <td>${it.qty}</td>
+                    <td>${formatCOP(it.price)}</td>
+                    <td><strong style="color: var(--accent);">${formatCOP(it.price * it.qty)}</strong></td>
+                </tr>
+            `).join("");
+        }
+
+        function sendDailySummaryWhatsApp() {
+            const list = Object.values(dailySales.items);
+            if (list.length === 0) {
+                alert("No hay ventas registradas hoy para enviar.");
+                return;
+            }
+            const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
+            const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
+
+            let msg = `📊 *RESUMEN DE VENTAS DEL DÍA — JH@NK´S*\n`;
+            msg += `📅 *Fecha:* ${dailySales.date}\n`;
+            msg += `🧾 *Pedidos:* ${dailySales.ordersCount} | *Ítems:* ${totalUnits}\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+            list.forEach(it => {
+                msg += `▪️ *${it.qty}x* ${it.name} (${formatCOP(it.price)} c/u) — *${formatCOP(it.price * it.qty)}*\n`;
+            });
+
+            msg += `\n━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `💰 *TOTAL VENDIDO HOY: ${formatCOP(totalCOP)}*`;
+
+            const phone = "573108159422";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function clearDailySales() {
+            if (!confirm("¿Seguro que deseas reiniciar el resumen de ventas de hoy?")) return;
+            dailySales = { date: getTodayKey(), ordersCount: 0, items: {} };
+            saveDailySales();
+            renderDailySales();
+        }
 
         // FORMATEAR MONEDA COP
         const formatCOP = (val) => "$" + val.toLocaleString("es-CO");
@@ -960,6 +1211,8 @@
             message += `━━━━━━━━━━━━━━━━━━━━\n`;
             message += `_Gracias por preferir a Jh@nk´s. ¡Preparamos tu pedido al instante!_`;
 
+            recordOrderInDailySales(cart);
+
             const phone = "573108159422";
             const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
             window.open(url, "_blank", "noopener,noreferrer");
@@ -989,6 +1242,7 @@
 
         // INICIALIZAR Y ANIMACIONES GSAP
         renderMenu();
+        renderDailySales();
 
         gsap.registerPlugin(ScrollTrigger);
         gsap.utils.toArray(".gs-reveal").forEach(elem => {

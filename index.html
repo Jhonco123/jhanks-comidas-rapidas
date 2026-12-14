@@ -582,12 +582,158 @@
             font-size: 0.95rem;
         }
 
+        /* BOTÓN TITILANTE UBICACIÓN EN MAPA */
+        @keyframes titilarUbicacion {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 94, 0, 0.8), 0 0 14px rgba(255, 94, 0, 0.55);
+                filter: brightness(1);
+            }
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 0 0 10px rgba(255, 94, 0, 0), 0 0 26px rgba(255, 136, 0, 0.95);
+                filter: brightness(1.18);
+            }
+        }
+
+        @keyframes radarPulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.35);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.4);
+                opacity: 0;
+            }
+        }
+
+        .btn-ubicar-titilante {
+            margin-top: 0.65rem;
+            background: linear-gradient(135deg, #ff5e00, #ff9900);
+            color: #fff;
+            border: 1px solid rgba(255, 210, 150, 0.55);
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            animation: titilarUbicacion 1.15s infinite ease-in-out;
+        }
+
+        .btn-ubicar-titilante.active-pin {
+            animation: none;
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            border-color: #bbf7d0;
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.65);
+        }
+
+        .map-container {
+            position: relative;
+            min-height: 360px;
+            overflow: hidden;
+        }
+
         .map-container iframe {
             width: 100%;
             height: 100%;
-            min-height: 350px;
+            min-height: 360px;
             border: 0;
             filter: invert(90%) hue-rotate(180deg);
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
+
+        .map-container.located iframe {
+            filter: invert(90%) hue-rotate(180deg) contrast(1.12);
+        }
+
+        .map-radar-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 4;
+        }
+
+        .map-container.located .map-radar-overlay {
+            opacity: 1;
+        }
+
+        .radar-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 3px solid #ff7b2e;
+            box-shadow: 0 0 22px rgba(255, 94, 0, 0.7);
+            animation: radarPulse 1.8s infinite ease-out;
+        }
+
+        .radar-ring:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .radar-pin-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -85%);
+            background: var(--accent);
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50% 50% 50% 0;
+            transform: translate(-50%, -100%) rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(255, 94, 0, 0.75);
+            border: 2px solid #fff;
+        }
+
+        .radar-pin-center i {
+            transform: rotate(45deg);
+            font-size: 1.05rem;
+        }
+
+        .map-callout-banner {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            z-index: 5;
+            background: rgba(14, 14, 18, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 94, 0, 0.55);
+            border-radius: 16px;
+            padding: 0.85rem 1rem;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        .map-container.located .map-callout-banner {
+            display: flex;
+        }
+
+        .map-callout-banner strong {
+            display: block;
+            color: #ff9d5c;
+            font-size: 0.92rem;
+        }
+
+        .map-callout-banner span {
+            color: var(--text-main);
+            font-size: 0.82rem;
         }
 
         /* BOTÓN FLOTANTE DE WHATSAPP */
@@ -939,6 +1085,10 @@
                     <div>
                         <h4>Dirección</h4>
                         <p>Diagonal 16D # 11E-15, Barrio El Rosario<br>Pasto - Nariño, Colombia</p>
+                        <button type="button" id="btn-ubicar-mapa" class="btn-ubicar-titilante" onclick="enfocarUbicacionEnMapa()">
+                            <i class="fa-solid fa-crosshairs"></i>
+                            <span id="btn-ubicar-text">Ubicar en el mapa</span>
+                        </button>
                     </div>
                 </div>
                 <div class="info-item">
@@ -959,11 +1109,28 @@
                     <i class="fa-solid fa-route"></i> Abrir Ruta en Google Maps
                 </a>
             </div>
-            <div class="map-container">
+            <div class="map-container" id="map-container">
                 <iframe 
+                    id="jhanks-map-iframe"
                     src="https://maps.google.com/maps?q=Barrio%20El%20Rosario,%20Pasto,%20Narino&t=&z=16&ie=UTF8&iwloc=&output=embed" 
                     allowfullscreen="" loading="lazy">
                 </iframe>
+                <div class="map-radar-overlay" id="map-radar-overlay">
+                    <div class="radar-ring"></div>
+                    <div class="radar-ring"></div>
+                    <div class="radar-pin-center">
+                        <i class="fa-solid fa-burger"></i>
+                    </div>
+                </div>
+                <div class="map-callout-banner" id="map-callout-banner">
+                    <div>
+                        <strong><i class="fa-solid fa-location-crosshairs"></i> Jh@nk´s Comidas Rápidas — Ubicación Enfocada</strong>
+                        <span>Diagonal 16D # 11E-15, Barrio El Rosario, Pasto</span>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Diagonal+16d+11e+15+Barrio+El+Rosario+Pasto+Narino" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.82rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> GPS
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -1008,6 +1175,28 @@
     </a>
 
     <script>
+        // ENFOCAR UBICACIÓN EXACTA EN EL MAPA CON EFECTO RADAR
+        function enfocarUbicacionEnMapa() {
+            const mapContainer = document.getElementById("map-container");
+            const iframe = document.getElementById("jhanks-map-iframe");
+            const btn = document.getElementById("btn-ubicar-mapa");
+            const btnText = document.getElementById("btn-ubicar-text");
+
+            const focusedSrc = "https://maps.google.com/maps?q=Diagonal+16D+%23+11E-15,+Barrio+El+Rosario,+Pasto,+Narino&t=&z=18&ie=UTF8&iwloc=&output=embed";
+
+            // Reiniciar animación de radar si se vuelve a pulsar
+            mapContainer.classList.remove("located");
+            void mapContainer.offsetWidth;
+            mapContainer.classList.add("located");
+
+            iframe.src = focusedSrc;
+
+            if (btn) btn.classList.add("active-pin");
+            if (btnText) btnText.textContent = "Ubicación enfocada en el mapa";
+
+            mapContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
         // BASE DE DATOS DE PRODUCTOS (Precios en COP)
         const products = [
             { id: 1, name: "Hamburguesa Jh@nk´s Especial", cat: "hamburguesas", price: 18500, desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
@@ -1179,7 +1368,6 @@
 
             const wb = XLSX.utils.book_new();
 
-            // Hoja 1: Detalle de la fecha seleccionada
             const detailRows = list.map(it => ({
                 "Fecha": selectedSalesDate,
                 "Producto": it.name,
@@ -1203,7 +1391,6 @@
             wsDay["!cols"] = [{ wch: 16 }, { wch: 36 }, { wch: 12 }, { wch: 22 }, { wch: 20 }];
             XLSX.utils.book_append_sheet(wb, wsDay, `Ventas_${selectedSalesDate}`);
 
-            // Hoja 2: Resumen histórico de todos los días guardados
             const sortedDates = Object.keys(salesHistory).sort((a, b) => b.localeCompare(a));
             const historyRows = sortedDates.map(d => {
                 const rec = salesHistory[d];

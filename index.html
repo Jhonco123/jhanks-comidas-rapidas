@@ -896,7 +896,7 @@
             document.getElementById("cart-overlay").classList.toggle("open");
         }
 
-        // ENVIAR PEDIDO A WHATSAPP
+        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL)
         function sendWhatsApp() {
             if (cart.length === 0) {
                 alert("Agrega productos a tu carrito antes de enviar el pedido.");
@@ -910,17 +910,28 @@
                 return;
             }
 
-            let message = `*NUEVO PEDIDO - JH@NK´S COMIDAS RÁPIDAS*\n\n`;
-            message += `*Cliente:* ${name}\n`;
-            message += `*Entrega:* ${address}\n\n`;
-            message += `*Detalle del pedido:*\n`;
+            const now = new Date();
+            const horaPedido = now.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+            const totalUnits = cart.reduce((acc, item) => acc + item.qty, 0);
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            let message = `🍔🔥 *NUEVO PEDIDO — JH@NK´S COMIDAS RÁPIDAS*\n`;
+            message += `📍 _Diagonal 16D # 11E-15, El Rosario — Pasto_\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+            message += `👤 *Cliente:* ${name}\n`;
+            message += `📌 *Entrega:* ${address}\n`;
+            message += `🕒 *Hora:* ${horaPedido}\n\n`;
+            message += `📋 *DETALLE DEL PEDIDO (${totalUnits} ${totalUnits === 1 ? "ítem" : "ítems"}):*\n`;
 
             cart.forEach(item => {
-                message += `• ${item.qty}x ${item.name} (${formatCOP(item.price * item.qty)})\n`;
+                const subtotal = item.price * item.qty;
+                message += `▪️ *${item.qty}x* ${item.name} — *${formatCOP(subtotal)}*\n`;
             });
 
-            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-            message += `\n*TOTAL A PAGAR: ${formatCOP(total)}*`;
+            message += `\n━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `💰 *TOTAL A PAGAR: ${formatCOP(total)}*\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `_Gracias por preferir a Jh@nk´s. ¡Preparamos tu pedido al instante!_`;
 
             const phone = "573108159422";
             const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;

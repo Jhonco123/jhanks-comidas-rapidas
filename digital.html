@@ -4,20 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tarjeta Digital | Jh@nk´s Comidas Rápidas</title>
-   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
-   <link rel="apple-touch-icon" href="./images/favicon.svg">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <!-- Favicon desde carpeta images -->
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+    <link rel="apple-touch-icon" href="./images/favicon.svg">
+
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librería QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-   
 
     <style>
         :root {
-            --bg: #070709;
-            --card-bg: rgba(22, 22, 28, 0.85);
+            --bg-dark: #050507;
+            --card-bg: #101015;
             --accent: #ff5e00;
-            --text: #ffffff;
-            --muted: #9ca3af;
+            --accent-hover: #ff802e;
+            --text-main: #f5f5f7;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.12);
         }
 
         * {
@@ -28,189 +36,689 @@
         }
 
         body {
-            background: var(--bg);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            background-image: 
-                radial-gradient(circle at 20% 20%, rgba(255, 94, 0, 0.18), transparent 45%),
-                radial-gradient(circle at 80% 80%, rgba(255, 94, 0, 0.12), transparent 45%);
-            perspective: 1000px;
-        }
-
-        .vcard {
-            width: 100%;
-            max-width: 400px;
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 32px;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
-            transform-style: preserve-3d;
-        }
-
-        .avatar-ring {
-            width: 105px;
-            height: 105px;
-            margin: 0 auto 1.2rem;
-            border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, var(--accent), #ff9e00);
-            box-shadow: 0 10px 25px rgba(255, 94, 0, 0.35);
-        }
-
-        .avatar-ring img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #121216;
-        }
-
-        h1 {
-            color: var(--text);
-            font-size: 1.75rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        h1 span {
-            color: var(--accent);
-        }
-
-        .tagline {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-top: 0.3rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.4rem;
-            margin-bottom: 1.8rem;
-        }
-
-        .tag {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #e5e7eb;
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 50px;
-        }
-
-        .actions {
+            background: var(--bg-dark);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        .btn {
+        /* CAPAS CINEMATOGRÁFICAS */
+        .cine-bg-wrap {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        @keyframes cardKenBurns {
+            0% { transform: scale(1.04) translate3d(0, 0, 0); }
+            50% { transform: scale(1.16) translate3d(-2%, -1.5%, 0); }
+            100% { transform: scale(1.04) translate3d(0, 0, 0); }
+        }
+
+        .cine-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.28) contrast(1.22) saturate(1.25) blur(2px);
+            animation: cardKenBurns 20s ease-in-out infinite;
+        }
+
+        .cine-bg-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(650px circle at var(--mx, 50%) var(--my, 45%), rgba(255, 94, 0, 0.16), transparent 48%),
+                radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+        }
+
+        .cine-grain {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 0);
+            background-size: 3px 3px;
+            animation: grainShift 0.45s steps(2) infinite;
+        }
+
+        @keyframes grainShift {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-2%, 2%); }
+            100% { transform: translate(2%, -2%); }
+        }
+
+        /* INTRO */
+        .cine-intro {
+            position: fixed;
+            inset: 0;
+            background: #030305;
+            z-index: 500;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 0.95rem 1.2rem;
-            border-radius: 16px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: transform 0.2s, box-shadow 0.2s;
+            gap: 0.8rem;
         }
 
-        .btn:hover {
+        .cine-intro-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            letter-spacing: 9px;
+            color: #fff;
+            text-shadow: 0 0 36px rgba(255, 94, 0, 0.65);
+        }
+
+        .cine-intro-title span { color: var(--accent); }
+
+        .cine-intro-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .cine-intro-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #ffc107);
+        }
+
+        /* TOPBAR */
+        .topbar {
+            position: relative;
+            z-index: 10;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(6, 6, 9, 0.68);
+            backdrop-filter: blur(14px);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.9rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .top-actions {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.55rem 1.05rem;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--accent);
             transform: translateY(-2px);
         }
 
-        .btn-web {
+        .pill-btn.accent {
             background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* ESCENA 3D */
+        .stage {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem 1.2rem;
+            perspective: 1400px;
+        }
+
+        .card-3d-wrapper {
+            width: 100%;
+            max-width: 440px;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out;
+        }
+
+        .card-flipper {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .card-flipper.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: linear-gradient(155deg, rgba(24, 24, 32, 0.94), rgba(10, 10, 14, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 35px 85px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 94, 0, 0.14);
+            position: relative;
+        }
+
+        /* Reflejo especular metálico que sigue al cursor */
+        .card-glare {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            background: radial-gradient(360px circle at var(--gx, 50%) var(--gy, 20%), rgba(255, 255, 255, 0.18), transparent 60%);
+            opacity: 0.85;
+            mix-blend-mode: screen;
+        }
+
+        .card-back {
+            position: absolute;
+            inset: 0;
+            transform: rotateY(180deg);
+            padding: 2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        /* CABECERA FOTO DE LA TARJETA */
+        .card-hero {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+        }
+
+        .card-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.18) saturate(1.25) brightness(0.88);
+            animation: cardKenBurns 14s ease-in-out infinite;
+        }
+
+        .card-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 10, 14, 0.15) 0%, rgba(10, 10, 14, 0.96) 100%);
+        }
+
+        .live-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 5;
+            background: rgba(5, 5, 7, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            color: #4ade80;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: pulseDot 1.4s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .card-body {
+            padding: 0 1.8rem 2rem;
+            margin-top: -36px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .brand-kicker {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ff9d5c;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .brand-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.1rem;
+            line-height: 0.95;
+            letter-spacing: 2px;
+            margin-bottom: 0.65rem;
+        }
+
+        .brand-title span { color: var(--accent); }
+
+        .brand-desc {
+            color: #c4c9d4;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 1.3rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .meta-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0.75rem 0.85rem;
+        }
+
+        .meta-box small {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .meta-box strong {
+            font-size: 0.88rem;
             color: #fff;
-            box-shadow: 0 10px 20px rgba(255, 94, 0, 0.3);
+        }
+
+        .cta-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
         }
 
         .btn-wa {
             background: #25D366;
-            color: #07190e;
+            color: #06180d;
+            font-weight: 800;
+            padding: 0.9rem 1.2rem;
+            border-radius: 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.25s;
+            box-shadow: 0 12px 26px rgba(37, 211, 102, 0.28);
         }
 
-        .btn-map {
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .btn-wa:hover {
+            background: #2ee673;
+            transform: translateY(-2px);
         }
 
-        .footer-info {
-            margin-top: 1.8rem;
-            padding-top: 1.2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            color: var(--muted);
+        .action-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.55rem;
+        }
+
+        .mini-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.7rem 0.5rem;
+            border-radius: 14px;
             font-size: 0.8rem;
-            line-height: 1.5;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: 0.25s;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--accent);
+            color: #ff9d5c;
+        }
+
+        /* REVERSO QR */
+        .qr-frame {
+            background: #fff;
+            padding: 14px;
+            border-radius: 20px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        .back-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        .back-coords {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.9rem;
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .flip-controls {
+            margin-top: 1.15rem;
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #14141b;
+            border: 1px solid var(--accent);
+            color: #fff;
+            padding: 0.7rem 1.3rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 600;
+            transition: 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* MARQUESINA */
+        .cine-marquee {
+            position: relative;
+            z-index: 10;
+            background: var(--accent);
+            color: #050507;
+            padding: 0.65rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .cine-marquee-track {
+            display: inline-flex;
+            gap: 2.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2.5px;
+            animation: marqueeMove 24s linear infinite;
+        }
+
+        @keyframes marqueeMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
         }
     </style>
 </head>
 <body>
 
-    <div class="vcard" id="card">
-        <div class="avatar-ring stagger">
-            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="Jh@nk´s Logo">
+    <!-- INTRO -->
+    <div class="cine-intro" id="cine-intro">
+        <div class="cine-intro-title">Jh@nk´s<span>.</span></div>
+        <div class="cine-intro-bar"><div class="cine-intro-fill" id="cine-intro-fill"></div></div>
+    </div>
+
+    <!-- FONDO CINEMATOGRÁFICO -->
+    <div class="cine-bg-wrap">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80" alt="Fondo Jh@nk´s" class="cine-bg-img">
+    </div>
+    <div class="cine-bg-vignette"></div>
+    <div class="cine-grain"></div>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <a href="index.html" class="logo">Jh@nk´s<span>.</span></a>
+        <div class="top-actions">
+            <a href="index.html#carta" class="pill-btn accent"><i class="fa-solid fa-utensils"></i> Carta</a>
+            <a href="index.html#ubicacion" class="pill-btn"><i class="fa-solid fa-location-dot"></i> Mapa</a>
+            <a href="index.html" class="pill-btn"><i class="fa-solid fa-house"></i> Inicio</a>
+        </div>
+    </header>
+
+    <!-- ESCENA PRINCIPAL -->
+    <main class="stage">
+        <div class="card-3d-wrapper" id="card-3d-wrapper">
+            <div class="card-flipper" id="card-flipper">
+
+                <!-- FRENTE -->
+                <article class="card-face card-front">
+                    <div class="card-glare"></div>
+                    <div class="card-hero">
+                        <div class="live-tag"><span class="live-dot"></span> 8:00 AM - 9:00 PM</div>
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Jh@nk´s Comidas Rápidas">
+                    </div>
+
+                    <div class="card-body">
+                        <div class="brand-kicker">Tarjeta Digital Oficial</div>
+                        <h1 class="brand-title">Jh@nk´s <span>Comidas</span></h1>
+                        <p class="brand-desc">Hamburguesas artesanales, El Guacamolaso, salchipapas cargadas y pizzas recién horneadas en Pasto.</p>
+
+                        <div class="meta-grid">
+                            <div class="meta-box">
+                                <small>Ubicación</small>
+                                <strong>Diag. 16D # 11E-15</strong>
+                            </div>
+                            <div class="meta-box">
+                                <small>Domicilios</small>
+                                <strong>+57 310 815 9422</strong>
+                            </div>
+                        </div>
+
+                        <div class="cta-stack">
+                            <a href="https://wa.me/573108159422?text=Hola%20Jh@nk´s,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                                <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                            </a>
+
+                            <div class="action-row">
+                                <a href="tel:+573108159422" class="mini-btn"><i class="fa-solid fa-phone"></i> Llamar</a>
+                                <button type="button" class="mini-btn" onclick="copyAddress()"><i class="fa-solid fa-copy"></i> Dirección</button>
+                                <button type="button" class="mini-btn" onclick="downloadVCard()"><i class="fa-solid fa-user-plus"></i> Guardar</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- REVERSO -->
+                <article class="card-face card-back">
+                    <div class="card-glare"></div>
+                    <div>
+                        <div class="brand-kicker">Escanea y Ordena</div>
+                        <h2 class="back-title">Carta & GPS</h2>
+                    </div>
+
+                    <div class="qr-frame">
+                        <div id="digital-qr"></div>
+                    </div>
+
+                    <div class="back-coords">
+                        Barrio El Rosario, Pasto · 1.190099, -77.261679
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=1.1900992015953358,-77.26167871410921" target="_blank" rel="noopener noreferrer" class="pill-btn accent" style="width: 100%; justify-content: center;">
+                        <i class="fa-solid fa-route"></i> Abrir en Google Maps
+                    </a>
+                </article>
+
+            </div>
         </div>
 
-        <h1 class="stagger">Jh@nk´s<span>.</span></h1>
-        <p class="tagline stagger">Comidas Rápidas • Sabor Artesanal en Pasto</p>
-
-        <div class="tags stagger">
-            <span class="tag">🍔 Hamburguesas</span>
-            <span class="tag">🥑 Guacamolaso</span>
-            <span class="tag">🍟 Salchipapas</span>
-            <span class="tag">🌭 Choripapas</span>
-            <span class="tag">🍕 Pizzas</span>
-            <span class="tag">🥤 Bebidas</span>
-        
+        <div class="flip-controls">
+            <button type="button" class="pill-btn" onclick="flipCard()">
+                <i class="fa-solid fa-rotate"></i> Girar Tarjeta (QR / GPS)
+            </button>
+            <button type="button" class="pill-btn" onclick="downloadQR()">
+                <i class="fa-solid fa-download"></i> Descargar QR
+            </button>
         </div>
+    </main>
 
-        <div class="actions stagger">
-            <!-- Redirige a la web principal -->
-            <a href="index.html" class="btn btn-web">
-                <i class="fa-solid fa-globe"></i> Ver Carta Digital y Pedir Online
-            </a>
-
-            <!-- Contacto directo WhatsApp -->
-            <a href="https://wa.me/573108159422?text=Hola%20Jh@nk´s,%20quiero%20hacer%20un%20pedido" target="_blank" class="btn btn-wa">
-                <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
-            </a>
-
-            <!-- Mapa Google Maps -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Diagonal+16d+11e+15+Barrio+El+Rosario+Pasto+Narino" target="_blank" class="btn btn-map">
-                <i class="fa-solid fa-location-dot"></i> Cómo Llegar (El Rosario)
-            </a>
-        </div>
-
-        <div class="footer-info stagger">
-            <strong>Diagonal 16D # 11E-15, Barrio El Rosario</strong><br>
-            Pasto - Nariño • Todos los días: 8:00 AM - 9:00 PM
+    <!-- MARQUESINA -->
+    <div class="cine-marquee">
+        <div class="cine-marquee-track">
+            <span>🍔 JH@NK´S COMIDAS RÁPIDAS</span>
+            <span>🥑 EL GUACAMOLASO</span>
+            <span>🍟 SALCHIPAPA SUPREMA</span>
+            <span>🍕 PIZZAS ARTESANALES</span>
+            <span>📍 EL ROSARIO · PASTO</span>
+            <span>🍔 JH@NK´S COMIDAS RÁPIDAS</span>
+            <span>🥑 EL GUACAMOLASO</span>
+            <span>🍟 SALCHIPAPA SUPREMA</span>
+            <span>🍕 PIZZAS ARTESANALES</span>
+            <span>📍 EL ROSARIO · PASTO</span>
         </div>
     </div>
 
-    <script>
-        // Animación de entrada GSAP
-        gsap.from(".vcard", { duration: 0.9, scale: 0.9, opacity: 0, ease: "back.out(1.4)" });
-        gsap.from(".stagger", { duration: 0.7, y: 20, opacity: 0, stagger: 0.12, delay: 0.2, ease: "power2.out" });
+    <div class="toast" id="toast">Copiado</div>
 
-        // Efecto 3D interactivo con el movimiento del mouse
-        const card = document.getElementById("card");
-        document.addEventListener("mousemove", (e) => {
-            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-            gsap.to(card, { rotationY: xAxis, rotationX: yAxis, duration: 0.4, ease: "power1.out" });
+    <script>
+        const wrapper = document.getElementById("card-3d-wrapper");
+        const flipper = document.getElementById("card-flipper");
+        const toast = document.getElementById("toast");
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2200);
+        }
+
+        function flipCard() {
+            flipper.classList.toggle("flipped");
+        }
+
+        function copyAddress() {
+            const text = "Diagonal 16D # 11E-15, Barrio El Rosario, Pasto, Nariño";
+            navigator.clipboard?.writeText(text);
+            showToast("Dirección copiada al portapapeles");
+        }
+
+        function downloadVCard() {
+            const vcf = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "FN:Jh@nk´s Comidas Rápidas",
+                "ORG:Jh@nk´s Comidas Rápidas",
+                "TEL;TYPE=CELL:+573108159422",
+                "ADR;TYPE=WORK:;;Diagonal 16D # 11E-15, Barrio El Rosario;Pasto;Nariño;;Colombia",
+                "END:VCARD"
+            ].join("\n");
+            const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Jhanks-Comidas-Rapidas.vcf";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Contacto guardado (.vcf)");
+        }
+
+        // QR apuntando a index.html en la misma carpeta
+        const menuUrl = new URL("index.html", window.location.href).href;
+        const qrBox = document.getElementById("digital-qr");
+        new QRCode(qrBox, {
+            text: menuUrl,
+            width: 156,
+            height: 156,
+            colorDark: "#050507",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
         });
+
+        function downloadQR() {
+            const img = qrBox.querySelector("img");
+            if (!img) return;
+            const a = document.createElement("a");
+            a.href = img.src;
+            a.download = "QR-Jhanks-Tarjeta.png";
+            a.click();
+            showToast("QR descargado");
+        }
+
+        // Spotlight global + Tilt 3D en tarjeta
+        document.addEventListener("mousemove", (e) => {
+            document.documentElement.style.setProperty("--mx", `${e.clientX}px`);
+            document.documentElement.style.setProperty("--my", `${e.clientY}px`);
+
+            const rect = wrapper.getBoundingClientRect();
+            const inside = e.clientX >= rect.left - 80 && e.clientX <= rect.right + 80 &&
+                           e.clientY >= rect.top - 80 && e.clientY <= rect.bottom + 80;
+            if (!inside) return;
+
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 20;
+            const rotX = (0.5 - py) * 18;
+
+            wrapper.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+            document.querySelectorAll(".card-glare").forEach(glare => {
+                glare.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+                glare.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+            });
+        });
+
+        wrapper.addEventListener("mouseleave", () => {
+            wrapper.style.transform = "rotateX(0deg) rotateY(0deg)";
+        });
+
+        // Intro GSAP
+        const tl = gsap.timeline();
+        tl.to("#cine-intro-fill", { width: "100%", duration: 0.75, ease: "power2.inOut" })
+          .to("#cine-intro", { yPercent: -100, duration: 0.65, ease: "power4.inOut" })
+          .set("#cine-intro", { display: "none" })
+          .from(".card-3d-wrapper", { y: 36, opacity: 0, duration: 0.7, ease: "power3.out" }, "-=0.2");
     </script>
 </body>
 </html>

@@ -46,7 +46,6 @@
             overflow-x: hidden;
         }
 
-        /* ========== CAPAS CINEMATOGRÁFICAS ========== */
         .cine-progress {
             position: fixed;
             top: 0;
@@ -86,7 +85,6 @@
             100% { transform: translate(2%, -2%); }
         }
 
-        /* CORTINILLA DE ENTRADA (INTRO DE CINE) */
         .cine-intro {
             position: fixed;
             inset: 0;
@@ -133,7 +131,6 @@
             color: var(--text-muted);
         }
 
-        /* NAVBAR */
         header {
             position: fixed;
             top: 0;
@@ -214,7 +211,6 @@
             border-radius: 50%;
         }
 
-        /* ========== HERO FULL-BLEED CINEMATOGRÁFICO ========== */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -233,15 +229,9 @@
         }
 
         @keyframes cineKenBurnsHero {
-            0% {
-                transform: scale(1.02) translate3d(0, 0, 0);
-            }
-            50% {
-                transform: scale(1.14) translate3d(-2%, -1.5%, 0);
-            }
-            100% {
-                transform: scale(1.02) translate3d(0, 0, 0);
-            }
+            0% { transform: scale(1.02) translate3d(0, 0, 0); }
+            50% { transform: scale(1.14) translate3d(-2%, -1.5%, 0); }
+            100% { transform: scale(1.02) translate3d(0, 0, 0); }
         }
 
         .hero-bg-img {
@@ -360,7 +350,6 @@
             50% { transform: translate(-50%, 8px); opacity: 1; }
         }
 
-        /* BOTONES */
         .btn-primary {
             background: var(--accent);
             color: #fff;
@@ -422,7 +411,6 @@
             transform: translateY(-2px);
         }
 
-        /* ========== MARQUESINA DE CINE INFINITA ========== */
         .cine-marquee {
             position: relative;
             z-index: 3;
@@ -449,7 +437,6 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* SECCIONES GENERALES */
         section {
             padding: 5.5rem 5%;
             position: relative;
@@ -474,7 +461,6 @@
             font-size: 1rem;
         }
 
-        /* FILTROS DE CARTA INTERACTIVA */
         .filters {
             display: flex;
             justify-content: center;
@@ -501,7 +487,6 @@
             box-shadow: 0 8px 24px rgba(255, 94, 0, 0.38);
         }
 
-        /* GRID DE PRODUCTOS CON EFECTO CINE */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -644,7 +629,6 @@
             transform: scale(1.06);
         }
 
-        /* RESUMEN DE VENTAS E HISTORIAL (SOLO ADMIN) */
         .sales-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -743,7 +727,6 @@
             margin-top: 1.5rem;
         }
 
-        /* SECCIÓN QR INTERACTIVA */
         .qr-section {
             background: linear-gradient(135deg, #16161d, #0b0b0f);
             border-radius: 28px;
@@ -790,7 +773,6 @@
             margin-top: 0.6rem;
         }
 
-        /* UBICACIÓN Y MAPA */
         .location-grid {
             display: grid;
             grid-template-columns: 1fr 1.5fr;
@@ -832,7 +814,6 @@
             font-size: 0.95rem;
         }
 
-        /* BOTÓN TITILANTE UBICACIÓN EN MAPA */
         @keyframes titilarUbicacion {
             0%, 100% {
                 transform: scale(1);
@@ -847,14 +828,8 @@
         }
 
         @keyframes radarPulse {
-            0% {
-                transform: translate(-50%, -50%) scale(0.35);
-                opacity: 0.95;
-            }
-            100% {
-                transform: translate(-50%, -50%) scale(2.4);
-                opacity: 0;
-            }
+            0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.95; }
+            100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
         }
 
         .btn-ubicar-titilante {
@@ -985,7 +960,6 @@
             font-size: 0.82rem;
         }
 
-        /* BOTÓN FLOTANTE DE WHATSAPP */
         .wa-float {
             position: fixed;
             bottom: 24px;
@@ -1010,16 +984,9 @@
             box-shadow: 0 16px 34px rgba(37, 211, 102, 0.5);
         }
 
-        /* ANIMACIÓN TITILAR BOTÓN DE PEDIDO WHATSAPP */
         @keyframes titilarBoton {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 0 0 rgba(37, 211, 102, 0);
-            }
-            50% {
-                transform: scale(1.03);
-                box-shadow: 0 0 18px rgba(37, 211, 102, 0.75);
-            }
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(37, 211, 102, 0); }
+            50% { transform: scale(1.03); box-shadow: 0 0 18px rgba(37, 211, 102, 0.75); }
         }
 
         .btn-wa-titilar {
@@ -1032,7 +999,6 @@
             background: #2ee673 !important;
         }
 
-        /* FOOTER */
         footer {
             border-top: 1px solid var(--border);
             padding: 3rem 5%;
@@ -1060,7 +1026,6 @@
             color: var(--accent);
         }
 
-        /* DRAWER CARRITO LATERAL */
         .cart-overlay {
             position: fixed;
             inset: 0;
@@ -1197,19 +1162,16 @@
 </head>
 <body>
 
-    <!-- CORTINILLA DE ENTRADA CINEMATOGRÁFICA -->
     <div class="cine-intro" id="cine-intro">
         <div class="cine-intro-title">Jh@nk´s<span>.</span></div>
         <div class="cine-intro-bar"><div class="cine-intro-fill" id="cine-intro-fill"></div></div>
         <div class="cine-intro-sub">Comidas Rápidas · Pasto</div>
     </div>
 
-    <!-- CAPAS DE CINE -->
     <div class="cine-progress" id="cine-progress"></div>
     <div class="cine-spotlight" id="cine-spotlight"></div>
     <div class="cine-grain"></div>
 
-    <!-- NAVBAR -->
     <header>
         <a href="#" class="logo">Jh@nk´s<span>.</span></a>
         <nav>
@@ -1218,7 +1180,7 @@
                 <li><a href="#carta">Carta Interactiva</a></li>
                 <li><a href="#qr">Código QR</a></li>
                 <li><a href="#ubicacion">Cómo Llegar</a></li>
-                <li><a href="tarjeta.html">Tarjeta Digital</a></li>
+                <li><a href="digital.html">Tarjeta Digital</a></li>
             </ul>
         </nav>
         <div class="nav-actions">
@@ -1230,7 +1192,6 @@
         </div>
     </header>
 
-    <!-- HERO FULL-BLEED CINEMATOGRÁFICO -->
     <section class="hero" id="inicio">
         <div class="hero-bg-wrap" id="hero-bg-parallax">
             <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=85" alt="Hamburguesa Jh@nk´s" class="hero-bg-img">
@@ -1247,7 +1208,7 @@
             <div class="hero-btns">
                 <a href="#carta" class="btn-primary"><i class="fa-solid fa-utensils"></i> Ver Carta y Pedir</a>
                 <a href="#ubicacion" class="btn-secondary"><i class="fa-solid fa-location-dot"></i> Cómo Llegar</a>
-                <a href="tarjeta.html" class="btn-secondary"><i class="fa-solid fa-id-card"></i> Tarjeta Digital</a>
+                <a href="digital.html" class="btn-secondary"><i class="fa-solid fa-id-card"></i> Tarjeta Digital</a>
             </div>
         </div>
 
@@ -1257,7 +1218,6 @@
         </div>
     </section>
 
-    <!-- MARQUESINA DE CINE -->
     <div class="cine-marquee">
         <div class="cine-marquee-track">
             <span>🔥 HAMBURGUESAS ARTESANALES</span>
@@ -1273,7 +1233,6 @@
         </div>
     </div>
 
-    <!-- CARTA INTERACTIVA -->
     <section id="carta">
         <div class="section-header gs-reveal">
             <h2>Nuestra Carta Interactiva</h2>
@@ -1289,12 +1248,9 @@
             <button class="filter-btn" onclick="filterMenu('desayunos', this)">Desayunos</button>
         </div>
 
-        <div class="menu-grid" id="menu-container">
-            <!-- Renderizado dinámico con JS -->
-        </div>
+        <div class="menu-grid" id="menu-container"></div>
     </section>
 
-    <!-- RESUMEN DE VENTAS E HISTORIAL (OCULTO POR DEFECTO - SOLO ADMIN) -->
     <section id="ventas-dia" style="display: none;">
         <div class="section-header">
             <h2>Control de Ventas e Historial (Caja)</h2>
@@ -1363,7 +1319,6 @@
         </div>
     </section>
 
-    <!-- CÓDIGO QR PARA MESAS / COMPARTIR -->
     <section id="qr">
         <div class="qr-section gs-reveal">
             <div class="qr-text">
@@ -1378,7 +1333,6 @@
         </div>
     </section>
 
-    <!-- UBICACIÓN Y CÓMO LLEGAR -->
     <section id="ubicacion">
         <div class="section-header gs-reveal">
             <h2>Ubicación & Horarios</h2>
@@ -1417,9 +1371,9 @@
                 </a>
             </div>
             <div class="map-container" id="map-container">
-                <iframe 
+                <iframe
                     id="jhanks-map-iframe"
-                    src="https://maps.google.com/maps?q=1.1900992015953358,-77.26167871410921&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    src="https://maps.google.com/maps?q=1.1900992015953358,-77.26167871410921&t=&z=16&ie=UTF8&iwloc=&output=embed"
                     allowfullscreen="" loading="lazy">
                 </iframe>
                 <div class="map-radar-overlay" id="map-radar-overlay">
@@ -1442,13 +1396,11 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer>
-        <a href="tarjeta.html" class="btn-secondary"><i class="fa-solid fa-id-card"></i> Ver Tarjeta Digital</a>
+        <a href="digital.html" class="btn-secondary"><i class="fa-solid fa-id-card"></i> Ver Tarjeta Digital</a>
         <p>© 2026 <strong>Jh@nk´s Comidas Rápidas</strong> — Diagonal 16D # 11E-15, Barrio El Rosario, Pasto, Nariño. · <a href="javascript:void(0)" onclick="toggleAdminSales()" class="admin-link">Admin</a></p>
     </footer>
 
-    <!-- CARRITO LATERAL -->
     <div class="cart-overlay" id="cart-overlay">
         <div class="cart-drawer">
             <div class="cart-header">
@@ -1474,7 +1426,6 @@
         </div>
     </div>
 
-    <!-- BOTÓN FLOTANTE WHATSAPP -->
     <a href="https://wa.me/573108159422?text=Hola%20Jh@nk´s,%20quiero%20hacer%20un%20pedido"
        target="_blank"
        rel="noopener noreferrer"
@@ -1484,18 +1435,15 @@
     </a>
 
     <script>
-        // COORDENADAS EXACTAS DE JH@NK'S COMIDAS RÁPIDAS
         const JHANKS_LAT = 1.1900992015953358;
         const JHANKS_LNG = -77.26167871410921;
 
-        // SPOTLIGHT QUE SIGUE AL CURSOR
         document.addEventListener("mousemove", (e) => {
             const root = document.documentElement;
             root.style.setProperty("--mx", `${e.clientX}px`);
             root.style.setProperty("--my", `${e.clientY}px`);
         });
 
-        // FORMATEADORES DE NOMBRE Y DIRECCIÓN
         function formatClientName(rawValue) {
             if (!rawValue) return "";
             const lowercaseWords = new Set(["de", "del", "la", "las", "los", "y", "e", "san", "santa"]);
@@ -1506,9 +1454,7 @@
                 .map((word, idx) => {
                     if (!word) return "";
                     const lower = word.toLocaleLowerCase("es-CO");
-                    if (idx > 0 && lowercaseWords.has(lower)) {
-                        return lower;
-                    }
+                    if (idx > 0 && lowercaseWords.has(lower)) return lower;
                     return lower.charAt(0).toLocaleUpperCase("es-CO") + lower.slice(1);
                 })
                 .join(" ");
@@ -1517,103 +1463,51 @@
         function formatClientAddress(rawValue) {
             if (!rawValue) return "";
             const addrAbbreviations = {
-                "cl": "Calle",
-                "cll": "Calle",
-                "calle": "Calle",
-                "cra": "Carrera",
-                "cr": "Carrera",
-                "kr": "Carrera",
-                "carrera": "Carrera",
-                "av": "Av.",
-                "ave": "Av.",
-                "avenida": "Av.",
-                "diag": "Diagonal",
-                "dg": "Diagonal",
-                "diagonal": "Diagonal",
-                "tv": "Transversal",
-                "transv": "Transversal",
-                "transversal": "Transversal",
-                "mz": "Mz.",
-                "manzana": "Mz.",
-                "apto": "Apto.",
-                "apartamento": "Apto.",
-                "int": "Int.",
-                "interior": "Int.",
-                "b": "Barrio",
-                "bo": "Barrio",
-                "br": "Barrio",
-                "barrio": "Barrio",
-                "n": "N°",
-                "no": "N°",
-                "nro": "N°",
-                "num": "N°"
+                "cl": "Calle", "cll": "Calle", "calle": "Calle",
+                "cra": "Carrera", "cr": "Carrera", "kr": "Carrera", "carrera": "Carrera",
+                "av": "Av.", "ave": "Av.", "avenida": "Av.",
+                "diag": "Diagonal", "dg": "Diagonal", "diagonal": "Diagonal",
+                "tv": "Transversal", "transv": "Transversal", "transversal": "Transversal",
+                "mz": "Mz.", "manzana": "Mz.", "apto": "Apto.", "apartamento": "Apto.",
+                "int": "Int.", "interior": "Int.", "b": "Barrio", "bo": "Barrio",
+                "br": "Barrio", "barrio": "Barrio", "n": "N°", "no": "N°", "nro": "N°", "num": "N°"
             };
             const lowercaseConnectors = new Set(["de", "del", "la", "las", "los", "y", "e", "al"]);
+            const normalized = rawValue.trim().replace(/\s*#\s*/g, " # ").replace(/\s*-\s*/g, "-").replace(/\s+/g, " ");
 
-            const normalized = rawValue
-                .trim()
-                .replace(/\s*#\s*/g, " # ")
-                .replace(/\s*-\s*/g, "-")
-                .replace(/\s+/g, " ");
-
-            return normalized
-                .split(" ")
-                .map((token, idx) => {
-                    if (!token) return "";
-                    if (token === "#" || /^\d+[a-zA-Z0-9-]*$/.test(token)) {
-                        return token.toUpperCase();
-                    }
-                    const cleanKey = token.replace(/\.+$/, "").toLocaleLowerCase("es-CO");
-                    if (addrAbbreviations[cleanKey]) {
-                        return addrAbbreviations[cleanKey];
-                    }
-                    if (idx > 0 && lowercaseConnectors.has(cleanKey)) {
-                        return cleanKey;
-                    }
-                    return cleanKey.charAt(0).toLocaleUpperCase("es-CO") + cleanKey.slice(1);
-                })
-                .join(" ");
+            return normalized.split(" ").map((token, idx) => {
+                if (!token) return "";
+                if (token === "#" || /^\d+[a-zA-Z0-9-]*$/.test(token)) return token.toUpperCase();
+                const cleanKey = token.replace(/\.+$/, "").toLocaleLowerCase("es-CO");
+                if (addrAbbreviations[cleanKey]) return addrAbbreviations[cleanKey];
+                if (idx > 0 && lowercaseConnectors.has(cleanKey)) return cleanKey;
+                return cleanKey.charAt(0).toLocaleUpperCase("es-CO") + cleanKey.slice(1);
+            }).join(" ");
         }
 
         function attachAddressAndNameFormatters() {
             const nameInput = document.getElementById("client-name");
             const addressInput = document.getElementById("client-address");
-
-            if (nameInput) {
-                nameInput.addEventListener("blur", () => {
-                    nameInput.value = formatClientName(nameInput.value);
-                });
-            }
-
-            if (addressInput) {
-                addressInput.addEventListener("blur", () => {
-                    addressInput.value = formatClientAddress(addressInput.value);
-                });
-            }
+            if (nameInput) nameInput.addEventListener("blur", () => { nameInput.value = formatClientName(nameInput.value); });
+            if (addressInput) addressInput.addEventListener("blur", () => { addressInput.value = formatClientAddress(addressInput.value); });
         }
 
-        // ENFOCAR UBICACIÓN EXACTA EN EL MAPA CON EFECTO RADAR
         function enfocarUbicacionEnMapa() {
             const mapContainer = document.getElementById("map-container");
             const iframe = document.getElementById("jhanks-map-iframe");
             const btn = document.getElementById("btn-ubicar-mapa");
             const btnText = document.getElementById("btn-ubicar-text");
 
-            const focusedSrc = `https://maps.google.com/maps?q=${JHANKS_LAT},${JHANKS_LNG}&t=&z=19&ie=UTF8&iwloc=&output=embed`;
-
             mapContainer.classList.remove("located");
             void mapContainer.offsetWidth;
             mapContainer.classList.add("located");
-
-            iframe.src = focusedSrc;
+            iframe.src = `https://maps.google.com/maps?q=${JHANKS_LAT},${JHANKS_LNG}&t=&z=19&ie=UTF8&iwloc=&output=embed`;
 
             if (btn) btn.classList.add("active-pin");
             if (btnText) btnText.textContent = "Ubicación exacta fijada";
-
             mapContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
-        // BASE DE DATOS DE PRODUCTOS (Precios en COP)
         const products = [
             { id: 1, name: "Hamburguesa Jh@nk´s Especial", cat: "hamburguesas", price: 18500, desc: "Doble carne artesanal, queso cheddar, tocineta ahumada, vegetales frescos y salsa de la casa.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
             { id: 2, name: "Hamburguesa Clásica", cat: "hamburguesas", price: 13000, desc: "Carne 100% res a la parrilla, queso mozzarella, tomate, lechuga y salsas.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" },
@@ -1637,10 +1531,7 @@
 
         function getTodayKey() {
             const d = new Date();
-            const year = d.getFullYear();
-            const month = String(d.getMonth() + 1).padStart(2, "0");
-            const day = String(d.getDate()).padStart(2, "0");
-            return `${year}-${month}-${day}`;
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         }
 
         function loadSalesHistory() {
@@ -1655,37 +1546,22 @@
                     if (legacyRaw) {
                         const legacy = JSON.parse(legacyRaw);
                         if (legacy && legacy.date) {
-                            history[legacy.date] = {
-                                date: legacy.date,
-                                ordersCount: legacy.ordersCount || 0,
-                                items: legacy.items || {}
-                            };
+                            history[legacy.date] = { date: legacy.date, ordersCount: legacy.ordersCount || 0, items: legacy.items || {} };
                         }
                     }
                 }
-            } catch (e) {
-                history = {};
-            }
-
-            if (!history[today]) {
-                history[today] = { date: today, ordersCount: 0, items: {} };
-            }
+            } catch { history = {}; }
+            if (!history[today]) history[today] = { date: today, ordersCount: 0, items: {} };
             return history;
         }
 
         let salesHistory = loadSalesHistory();
         let selectedSalesDate = getTodayKey();
 
-        function saveSalesHistory() {
-            localStorage.setItem(SALES_HISTORY_KEY, JSON.stringify(salesHistory));
-        }
-
+        function saveSalesHistory() { localStorage.setItem(SALES_HISTORY_KEY, JSON.stringify(salesHistory)); }
         function ensureTodayBucket() {
             const today = getTodayKey();
-            if (!salesHistory[today]) {
-                salesHistory[today] = { date: today, ordersCount: 0, items: {} };
-                saveSalesHistory();
-            }
+            if (!salesHistory[today]) { salesHistory[today] = { date: today, ordersCount: 0, items: {} }; saveSalesHistory(); }
             return today;
         }
 
@@ -1694,12 +1570,7 @@
             salesHistory[today].ordersCount += 1;
             orderItems.forEach(item => {
                 if (!salesHistory[today].items[item.id]) {
-                    salesHistory[today].items[item.id] = {
-                        id: item.id,
-                        name: item.name,
-                        price: item.price,
-                        qty: 0
-                    };
+                    salesHistory[today].items[item.id] = { id: item.id, name: item.name, price: item.price, qty: 0 };
                 }
                 salesHistory[today].items[item.id].qty += item.qty;
             });
@@ -1708,41 +1579,26 @@
             renderDailySales();
         }
 
-        function onSelectSalesDate(dateKey) {
-            selectedSalesDate = dateKey;
-            renderDailySales();
-        }
+        function onSelectSalesDate(dateKey) { selectedSalesDate = dateKey; renderDailySales(); }
 
         function renderDailySales() {
             const today = ensureTodayBucket();
-            if (!salesHistory[selectedSalesDate]) {
-                selectedSalesDate = today;
-            }
-
+            if (!salesHistory[selectedSalesDate]) selectedSalesDate = today;
             const dateSelect = document.getElementById("sales-date-select");
             const sortedDates = Object.keys(salesHistory).sort((a, b) => b.localeCompare(a));
 
             if (dateSelect) {
-                dateSelect.innerHTML = sortedDates.map(d => {
-                    const label = d === today ? `${d} (Hoy)` : d;
-                    return `<option value="${d}" ${d === selectedSalesDate ? "selected" : ""}>${label}</option>`;
-                }).join("");
+                dateSelect.innerHTML = sortedDates.map(d => `<option value="${d}" ${d === selectedSalesDate ? "selected" : ""}>${d === today ? `${d} (Hoy)` : d}</option>`).join("");
             }
 
             const dayRecord = salesHistory[selectedSalesDate] || { date: selectedSalesDate, ordersCount: 0, items: {} };
             const list = Object.values(dayRecord.items);
             const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
             const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
-
-            const historyTotalCOP = Object.values(salesHistory).reduce((sumDays, dayObj) => {
-                const dayItems = Object.values(dayObj.items || {});
-                return sumDays + dayItems.reduce((s, it) => s + (it.price * it.qty), 0);
-            }, 0);
+            const historyTotalCOP = Object.values(salesHistory).reduce((sumDays, dayObj) => sumDays + Object.values(dayObj.items || {}).reduce((s, it) => s + (it.price * it.qty), 0), 0);
 
             const dateLabel = document.getElementById("sales-date-label");
-            if (dateLabel) {
-                dateLabel.textContent = `Mostrando registro del ${selectedSalesDate} (${sortedDates.length} ${sortedDates.length === 1 ? "día guardado" : "días guardados"})`;
-            }
+            if (dateLabel) dateLabel.textContent = `Mostrando registro del ${selectedSalesDate} (${sortedDates.length} ${sortedDates.length === 1 ? "día guardado" : "días guardados"})`;
 
             document.getElementById("daily-units").textContent = totalUnits;
             document.getElementById("daily-orders").textContent = dayRecord.ordersCount;
@@ -1751,59 +1607,21 @@
 
             const tbody = document.getElementById("daily-sales-body");
             if (list.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas para esta fecha.</td>
-                    </tr>
-                `;
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Aún no hay ventas registradas para esta fecha.</td></tr>`;
                 return;
             }
-
-            tbody.innerHTML = list.map(it => `
-                <tr>
-                    <td><strong>${it.name}</strong></td>
-                    <td>${it.qty}</td>
-                    <td>${formatCOP(it.price)}</td>
-                    <td><strong style="color: var(--accent);">${formatCOP(it.price * it.qty)}</strong></td>
-                </tr>
-            `).join("");
+            tbody.innerHTML = list.map(it => `<tr><td><strong>${it.name}</strong></td><td>${it.qty}</td><td>${formatCOP(it.price)}</td><td><strong style="color: var(--accent);">${formatCOP(it.price * it.qty)}</strong></td></tr>`).join("");
         }
 
         function exportSalesToExcel() {
-            if (typeof XLSX === "undefined") {
-                alert("No se pudo cargar la librería de Excel. Revisa tu conexión a internet.");
-                return;
-            }
-
+            if (typeof XLSX === "undefined") { alert("No se pudo cargar la librería de Excel."); return; }
             const dayRecord = salesHistory[selectedSalesDate] || { date: selectedSalesDate, ordersCount: 0, items: {} };
             const list = Object.values(dayRecord.items);
-
-            if (list.length === 0 && Object.keys(salesHistory).length === 0) {
-                alert("No hay ventas registradas para exportar.");
-                return;
-            }
+            if (list.length === 0 && Object.keys(salesHistory).length === 0) { alert("No hay ventas registradas para exportar."); return; }
 
             const wb = XLSX.utils.book_new();
-
-            const detailRows = list.map(it => ({
-                "Fecha": selectedSalesDate,
-                "Producto": it.name,
-                "Cantidad": it.qty,
-                "Precio Unitario (COP)": it.price,
-                "Subtotal (COP)": it.price * it.qty
-            }));
-
-            const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
-            const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
-
-            detailRows.push({
-                "Fecha": "TOTAL DEL DÍA",
-                "Producto": `${dayRecord.ordersCount} pedidos`,
-                "Cantidad": totalUnits,
-                "Precio Unitario (COP)": "",
-                "Subtotal (COP)": totalCOP
-            });
-
+            const detailRows = list.map(it => ({ "Fecha": selectedSalesDate, "Producto": it.name, "Cantidad": it.qty, "Precio Unitario (COP)": it.price, "Subtotal (COP)": it.price * it.qty }));
+            detailRows.push({ "Fecha": "TOTAL DEL DÍA", "Producto": `${dayRecord.ordersCount} pedidos`, "Cantidad": list.reduce((a, b) => a + b.qty, 0), "Precio Unitario (COP)": "", "Subtotal (COP)": list.reduce((a, b) => a + b.price * b.qty, 0) });
             const wsDay = XLSX.utils.json_to_sheet(detailRows);
             wsDay["!cols"] = [{ wch: 16 }, { wch: 36 }, { wch: 12 }, { wch: 22 }, { wch: 20 }];
             XLSX.utils.book_append_sheet(wb, wsDay, `Ventas_${selectedSalesDate}`);
@@ -1812,163 +1630,92 @@
             const historyRows = sortedDates.map(d => {
                 const rec = salesHistory[d];
                 const itemsArr = Object.values(rec.items || {});
-                const units = itemsArr.reduce((s, it) => s + it.qty, 0);
-                const amount = itemsArr.reduce((s, it) => s + (it.price * it.qty), 0);
-                return {
-                    "Fecha": d,
-                    "Pedidos": rec.ordersCount || 0,
-                    "Ítems Vendidos": units,
-                    "Total Vendido (COP)": amount
-                };
+                return { "Fecha": d, "Pedidos": rec.ordersCount || 0, "Ítems Vendidos": itemsArr.reduce((s, it) => s + it.qty, 0), "Total Vendido (COP)": itemsArr.reduce((s, it) => s + it.price * it.qty, 0) };
             });
-
-            const grandTotal = historyRows.reduce((s, r) => s + r["Total Vendido (COP)"], 0);
-            const grandOrders = historyRows.reduce((s, r) => s + r["Pedidos"], 0);
-            const grandUnits = historyRows.reduce((s, r) => s + r["Ítems Vendidos"], 0);
-
-            historyRows.push({
-                "Fecha": "TOTAL HISTÓRICO",
-                "Pedidos": grandOrders,
-                "Ítems Vendidos": grandUnits,
-                "Total Vendido (COP)": grandTotal
-            });
-
+            historyRows.push({ "Fecha": "TOTAL HISTÓRICO", "Pedidos": historyRows.reduce((s, r) => s + r["Pedidos"], 0), "Ítems Vendidos": historyRows.reduce((s, r) => s + r["Ítems Vendidos"], 0), "Total Vendido (COP)": historyRows.reduce((s, r) => s + r["Total Vendido (COP)"], 0) });
             const wsHistory = XLSX.utils.json_to_sheet(historyRows);
             wsHistory["!cols"] = [{ wch: 18 }, { wch: 12 }, { wch: 16 }, { wch: 22 }];
             XLSX.utils.book_append_sheet(wb, wsHistory, "Historial_Por_Fechas");
-
             XLSX.writeFile(wb, `Ventas-Jhanks-${selectedSalesDate}.xlsx`);
         }
 
         function toggleAdminSales() {
             const sec = document.getElementById("ventas-dia");
             if (!sec) return;
-
-            const isVisible = sec.style.display !== "none";
-            if (isVisible) {
-                sec.style.display = "none";
-                return;
-            }
-
+            if (sec.style.display !== "none") { sec.style.display = "none"; return; }
             const pin = prompt("Ingresa la clave de caja para ver el historial de ventas:");
-            if (pin === ADMIN_PIN) {
-                sec.style.display = "block";
-                renderDailySales();
-                sec.scrollIntoView({ behavior: "smooth" });
-            } else if (pin !== null) {
-                alert("Clave incorrecta.");
-            }
+            if (pin === ADMIN_PIN) { sec.style.display = "block"; renderDailySales(); sec.scrollIntoView({ behavior: "smooth" }); }
+            else if (pin !== null) { alert("Clave incorrecta."); }
         }
 
         function sendDailySummaryWhatsApp() {
             const dayRecord = salesHistory[selectedSalesDate];
             const list = dayRecord ? Object.values(dayRecord.items) : [];
-            if (list.length === 0) {
-                alert("No hay ventas registradas en esta fecha para enviar.");
-                return;
-            }
+            if (list.length === 0) { alert("No hay ventas registradas en esta fecha para enviar."); return; }
             const totalUnits = list.reduce((acc, it) => acc + it.qty, 0);
             const totalCOP = list.reduce((acc, it) => acc + (it.price * it.qty), 0);
-
-            let msg = `📊 *RESUMEN DE VENTAS — JH@NK´S*\n`;
-            msg += `📅 *Fecha:* ${selectedSalesDate}\n`;
-            msg += `🧾 *Pedidos:* ${dayRecord.ordersCount} | *Ítems:* ${totalUnits}\n`;
-            msg += `━━━━━━━━━━━━━━━━━━━━\n\n`;
-
-            list.forEach(it => {
-                msg += `▪️ *${it.qty}x* ${it.name} (${formatCOP(it.price)} c/u) — *${formatCOP(it.price * it.qty)}*\n`;
-            });
-
-            msg += `\n━━━━━━━━━━━━━━━━━━━━\n`;
-            msg += `💰 *TOTAL VENDIDO: ${formatCOP(totalCOP)}*`;
-
-            const phone = "573108159422";
-            const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
-            window.open(url, "_blank", "noopener,noreferrer");
+            let msg = `📊 *RESUMEN DE VENTAS — JH@NK´S*\n📅 *Fecha:* ${selectedSalesDate}\n🧾 *Pedidos:* ${dayRecord.ordersCount} | *Ítems:* ${totalUnits}\n━━━━━━━━━━━━━━━━━━━━\n\n`;
+            list.forEach(it => { msg += `▪️ *${it.qty}x* ${it.name} (${formatCOP(it.price)} c/u) — *${formatCOP(it.price * it.qty)}*\n`; });
+            msg += `\n━━━━━━━━━━━━━━━━━━━━\n💰 *TOTAL VENDIDO: ${formatCOP(totalCOP)}*`;
+            window.open(`https://wa.me/573108159422?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
         }
 
         function clearSelectedDateSales() {
             if (!confirm(`¿Seguro que deseas borrar las ventas registradas del ${selectedSalesDate}?`)) return;
             const today = getTodayKey();
-            if (selectedSalesDate === today) {
-                salesHistory[today] = { date: today, ordersCount: 0, items: {} };
-            } else {
-                delete salesHistory[selectedSalesDate];
-                selectedSalesDate = today;
-                ensureTodayBucket();
-            }
+            if (selectedSalesDate === today) salesHistory[today] = { date: today, ordersCount: 0, items: {} };
+            else { delete salesHistory[selectedSalesDate]; selectedSalesDate = today; ensureTodayBucket(); }
             saveSalesHistory();
             renderDailySales();
         }
 
-        // FORMATEAR MONEDA COP
         const formatCOP = (val) => "$" + val.toLocaleString("es-CO");
 
-        // RENDERIZAR MENÚ
         function renderMenu(category = "todos") {
             const container = document.getElementById("menu-container");
-            container.innerHTML = "";
             const filtered = category === "todos" ? products : products.filter(p => p.cat === category);
-
-            filtered.forEach(prod => {
-                container.innerHTML += `
-                    <div class="product-card">
-                        <div class="product-img-wrap">
-                            <img src="${prod.img}" alt="${prod.name}" class="product-img">
+            container.innerHTML = filtered.map(prod => `
+                <div class="product-card">
+                    <div class="product-img-wrap"><img src="${prod.img}" alt="${prod.name}" class="product-img"></div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-category">${prod.cat}</div>
+                            <h3 class="product-title">${prod.name}</h3>
+                            <p class="product-desc">${prod.desc}</p>
                         </div>
-                        <div class="product-info">
-                            <div>
-                                <div class="product-category">${prod.cat}</div>
-                                <h3 class="product-title">${prod.name}</h3>
-                                <p class="product-desc">${prod.desc}</p>
-                            </div>
-                            <div class="product-footer">
-                                <span class="price">${formatCOP(prod.price)}</span>
-                                <button class="add-btn" onclick="addToCart(${prod.id})">
-                                    <i class="fa-solid fa-plus"></i> Agregar
-                                </button>
-                            </div>
+                        <div class="product-footer">
+                            <span class="price">${formatCOP(prod.price)}</span>
+                            <button class="add-btn" onclick="addToCart(${prod.id})"><i class="fa-solid fa-plus"></i> Agregar</button>
                         </div>
                     </div>
-                `;
-            });
+                </div>
+            `).join("");
         }
 
-        // FILTRAR CATEGORÍA
         function filterMenu(cat, btn) {
             document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             renderMenu(cat);
         }
 
-        // CARRITO FUNCIONES
         function addToCart(id) {
             const item = products.find(p => p.id === id);
             const existing = cart.find(c => c.id === id);
-            if (existing) {
-                existing.qty++;
-            } else {
-                cart.push({ ...item, qty: 1 });
-            }
+            if (existing) existing.qty++;
+            else cart.push({ ...item, qty: 1 });
             orderJustCompleted = false;
             updateCartUI();
         }
 
         function changeQty(id, delta) {
             const index = cart.findIndex(c => c.id === id);
-            if (index > -1) {
-                cart[index].qty += delta;
-                if (cart[index].qty <= 0) cart.splice(index, 1);
-            }
+            if (index > -1) { cart[index].qty += delta; if (cart[index].qty <= 0) cart.splice(index, 1); }
             updateCartUI();
         }
 
         function updateCartUI(justSent = false) {
-            if (justSent) {
-                orderJustCompleted = true;
-            } else if (cart.length > 0) {
-                orderJustCompleted = false;
-            }
+            if (justSent) orderJustCompleted = true;
+            else if (cart.length > 0) orderJustCompleted = false;
 
             const itemsContainer = document.getElementById("cart-items");
             const countBadge = document.getElementById("cart-count");
@@ -1983,23 +1730,13 @@
 
             countBadge.textContent = totalQty;
             totalEl.textContent = formatCOP(totalPrice);
-
-            if (waBtn) {
-                waBtn.classList.toggle("btn-wa-titilar", totalQty > 0);
-                waBtn.style.display = totalQty > 0 ? "inline-flex" : "none";
-            }
-
-            if (customerFields) {
-                customerFields.style.display = totalQty > 0 ? "flex" : "none";
-            }
+            if (waBtn) { waBtn.classList.toggle("btn-wa-titilar", totalQty > 0); waBtn.style.display = totalQty > 0 ? "inline-flex" : "none"; }
+            if (customerFields) customerFields.style.display = totalQty > 0 ? "flex" : "none";
 
             if (cart.length === 0) {
                 if (nameInput) nameInput.value = "";
                 if (addressInput) addressInput.value = "";
-
-                const sentNotice = orderJustCompleted
-                    ? `<div class="order-sent-banner"><i class="fa-solid fa-circle-check"></i> <strong>¡Pedido enviado a WhatsApp!</strong><br>Si deseas pedir algo más, agrégalo desde la carta.</div>`
-                    : "";
+                const sentNotice = orderJustCompleted ? `<div class="order-sent-banner"><i class="fa-solid fa-circle-check"></i> <strong>¡Pedido enviado a WhatsApp!</strong><br>Si deseas pedir algo más, agrégalo desde la carta.</div>` : "";
                 itemsContainer.innerHTML = `${sentNotice}<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Tu carrito está vacío.</p>`;
                 return;
             }
@@ -2019,149 +1756,73 @@
             `).join("");
         }
 
-        function toggleCart() {
-            document.getElementById("cart-overlay").classList.toggle("open");
-            updateCartUI();
-        }
+        function toggleCart() { document.getElementById("cart-overlay").classList.toggle("open"); updateCartUI(); }
 
-        // ENVIAR PEDIDO A WHATSAPP (FORMATO PROFESIONAL + VACIADO DE CARRITO + OCULTAR CAMPOS)
         function sendWhatsApp() {
-            if (cart.length === 0) {
-                alert("Tu carrito está vacío. Agrega productos antes de enviar el pedido.");
-                return;
-            }
+            if (cart.length === 0) { alert("Tu carrito está vacío."); return; }
             const nameInput = document.getElementById("client-name");
             const addressInput = document.getElementById("client-address");
-
             const name = formatClientName(nameInput.value);
             const address = formatClientAddress(addressInput.value);
-
             nameInput.value = name;
             addressInput.value = address;
+            if (!name || !address) { alert("Por favor ingresa tu nombre y dirección de entrega."); return; }
 
-            if (!name || !address) {
-                alert("Por favor ingresa tu nombre y dirección de entrega.");
-                return;
-            }
-
-            const now = new Date();
-            const horaPedido = now.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+            const horaPedido = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
             const totalUnits = cart.reduce((acc, item) => acc + item.qty, 0);
             const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
 
-            let message = `🍔🔥 *NUEVO PEDIDO — JH@NK´S COMIDAS RÁPIDAS*\n`;
-            message += `📍 _Diagonal 16D # 11E-15, El Rosario — Pasto_\n`;
-            message += `━━━━━━━━━━━━━━━━━━━━\n\n`;
-            message += `👤 *Cliente:* ${name}\n`;
-            message += `📌 *Entrega:* ${address}\n`;
-            message += `🕒 *Hora:* ${horaPedido}\n\n`;
-            message += `📋 *DETALLE DEL PEDIDO (${totalUnits} ${totalUnits === 1 ? "ítem" : "ítems"}):*\n`;
-
-            cart.forEach(item => {
-                const subtotal = item.price * item.qty;
-                message += `▪️ *${item.qty}x* ${item.name} — *${formatCOP(subtotal)}*\n`;
-            });
-
-            message += `\n━━━━━━━━━━━━━━━━━━━━\n`;
-            message += `💰 *TOTAL A PAGAR: ${formatCOP(total)}*\n`;
-            message += `━━━━━━━━━━━━━━━━━━━━\n`;
-            message += `_Gracias por preferir a Jh@nk´s. ¡Preparamos tu pedido al instante!_`;
+            let message = `🍔🔥 *NUEVO PEDIDO — JH@NK´S COMIDAS RÁPIDAS*\n📍 _Diagonal 16D # 11E-15, El Rosario — Pasto_\n━━━━━━━━━━━━━━━━━━━━\n\n👤 *Cliente:* ${name}\n📌 *Entrega:* ${address}\n🕒 *Hora:* ${horaPedido}\n\n📋 *DETALLE DEL PEDIDO (${totalUnits} ${totalUnits === 1 ? "ítem" : "ítems"}):*\n`;
+            cart.forEach(item => { message += `▪️ *${item.qty}x* ${item.name} — *${formatCOP(item.price * item.qty)}*\n`; });
+            message += `\n━━━━━━━━━━━━━━━━━━━━\n💰 *TOTAL A PAGAR: ${formatCOP(total)}*\n━━━━━━━━━━━━━━━━━━━━\n_Gracias por preferir a Jh@nk´s. ¡Preparamos tu pedido al instante!_`;
 
             recordOrderInDailySales(cart);
-
             cart = [];
             updateCartUI(true);
-
-            const phone = "573108159422";
-            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-            window.open(url, "_blank", "noopener,noreferrer");
+            window.open(`https://wa.me/573108159422?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
         }
 
-        // GENERAR CÓDIGO QR
-        const currentUrl = window.location.href;
         const qrContainer = document.getElementById("qrcode");
-        new QRCode(qrContainer, {
-            text: currentUrl,
-            width: 170,
-            height: 170,
-            colorDark: "#0a0a0c",
-            colorLight: "#ffffff",
-            correctLevel: QRCode.CorrectLevel.H
-        });
+        new QRCode(qrContainer, { text: window.location.href, width: 170, height: 170, colorDark: "#0a0a0c", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H });
 
         function downloadQR() {
             const img = qrContainer.querySelector("img");
-            if (img) {
-                const link = document.createElement("a");
-                link.href = img.src;
-                link.download = "QR-Carta-Jhanks.png";
-                link.click();
-            }
+            if (img) { const link = document.createElement("a"); link.href = img.src; link.download = "QR-Carta-Jhanks.png"; link.click(); }
         }
 
-        // BARRA DE PROGRESO CINEMATOGRÁFICA
         window.addEventListener("scroll", () => {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
             const bar = document.getElementById("cine-progress");
-            if (bar) bar.style.width = `${pct}%`;
+            if (bar) bar.style.width = `${docHeight > 0 ? (scrollTop / docHeight) * 100 : 0}%`;
         });
 
-        // FAVICON TITILANTE
         function startFaviconBlink(iconSrc = "./images/favicon.svg", intervalMs = 700) {
-            const link = document.querySelector('link[rel="icon"]') || (() => {
-                const el = document.createElement("link");
-                el.rel = "icon";
-                document.head.appendChild(el);
-                return el;
-            })();
-
+            const link = document.querySelector('link[rel="icon"]') || (() => { const el = document.createElement("link"); el.rel = "icon"; document.head.appendChild(el); return el; })();
             const size = 64;
             const canvas = document.createElement("canvas");
-            canvas.width = size;
-            canvas.height = size;
+            canvas.width = size; canvas.height = size;
             const ctx = canvas.getContext("2d");
-
             const img = new Image();
             img.crossOrigin = "anonymous";
             img.src = iconSrc;
-
-            const fallbackSvg = (bright) =>
-                "data:image/svg+xml," +
-                encodeURIComponent(
-                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-                        <circle cx="32" cy="32" r="28" fill="${bright ? "#ff7b2e" : "#121216"}"/>
-                        <circle cx="32" cy="32" r="10" fill="${bright ? "#fff3e6" : "#ff5e00"}"/>
-                    </svg>`
-                );
-
-            let bright = false;
-            let ready = false;
+            const fallbackSvg = (bright) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="${bright ? "#ff7b2e" : "#121216"}"/><circle cx="32" cy="32" r="10" fill="${bright ? "#fff3e6" : "#ff5e00"}"/></svg>`);
+            let bright = false, ready = false;
             img.onload = () => { ready = true; };
-
             setInterval(() => {
                 bright = !bright;
-                if (!ready || !ctx) {
-                    link.href = fallbackSvg(bright);
-                    return;
-                }
+                if (!ready || !ctx) { link.href = fallbackSvg(bright); return; }
                 try {
                     ctx.clearRect(0, 0, size, size);
                     ctx.save();
-                    ctx.filter = bright
-                        ? "brightness(1.45) saturate(1.4) drop-shadow(0 0 6px #ff5e00)"
-                        : "brightness(0.65) contrast(1.1)";
+                    ctx.filter = bright ? "brightness(1.45) saturate(1.4) drop-shadow(0 0 6px #ff5e00)" : "brightness(0.65) contrast(1.1)";
                     ctx.drawImage(img, 0, 0, size, size);
                     ctx.restore();
                     link.href = canvas.toDataURL("image/png");
-                } catch {
-                    link.href = fallbackSvg(bright);
-                }
+                } catch { link.href = fallbackSvg(bright); }
             }, intervalMs);
         }
 
-        // INICIALIZAR Y ANIMACIONES CINEMATOGRÁFICAS GSAP
         renderMenu();
         renderDailySales();
         attachAddressAndNameFormatters();
@@ -2169,8 +1830,6 @@
         startFaviconBlink("./images/favicon.svg", 700);
 
         gsap.registerPlugin(ScrollTrigger);
-
-        // Cortinilla de entrada + entrada escalonada del Hero
         const introTl = gsap.timeline();
         introTl
             .to("#cine-intro-fill", { width: "100%", duration: 2.2, ease: "power2.inOut" })
@@ -2178,33 +1837,14 @@
             .set("#cine-intro", { display: "none" })
             .from(".gs-hero > *", { y: 36, opacity: 0, duration: 1.5, stagger: 0.12, ease: "power3.out" }, "-=0.25");
 
-        // Parallax de fondo del Hero
         gsap.to("#hero-bg-parallax", {
             yPercent: 18,
             ease: "none",
-            scrollTrigger: {
-                trigger: "#inicio",
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            }
+            scrollTrigger: { trigger: "#inicio", start: "top top", end: "bottom top", scrub: true }
         });
 
-        // Revelación suave de secciones
         gsap.utils.toArray(".gs-reveal").forEach(elem => {
-            gsap.fromTo(elem,
-                { opacity: 0, y: 45 },
-                {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.95,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: elem,
-                        start: "top 86%"
-                    }
-                }
-            );
+            gsap.fromTo(elem, { opacity: 0, y: 45 }, { opacity: 1, y: 0, duration: 0.95, ease: "power3.out", scrollTrigger: { trigger: elem, start: "top 86%" } });
         });
     </script>
 </body>

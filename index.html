@@ -2109,7 +2109,7 @@
         });
 
         // FAVICON TITILANTE
-        function startFaviconBlink(iconSrc = "./images/favicon.png?v=3", intervalMs = 700) {
+        function startFaviconBlink(iconSrc = "./images/favicon.svg", intervalMs = 700) {
             const link = document.querySelector('link[rel="icon"]') || (() => {
                 const el = document.createElement("link");
                 el.rel = "icon";
@@ -2166,7 +2166,7 @@
         renderDailySales();
         attachAddressAndNameFormatters();
         updateCartUI();
-        startFaviconBlink("./images/favicon.png?v=3", 700);
+        startFaviconBlink("./images/favicon.svg", 700);
 
         gsap.registerPlugin(ScrollTrigger);
 

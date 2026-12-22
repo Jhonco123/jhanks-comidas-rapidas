@@ -4,17 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tarjeta Digital | Jh@nk´s Comidas Rápidas</title>
-    <!-- Favicon desde carpeta images -->
     <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
     <link rel="apple-touch-icon" href="./images/favicon.svg">
 
-    <!-- Fuentes Google -->
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <!-- Iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Librería QR -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
     <style>
@@ -46,7 +41,6 @@
             position: relative;
         }
 
-        /* CAPAS CINEMATOGRÁFICAS */
         .cine-bg-wrap {
             position: fixed;
             inset: 0;
@@ -98,7 +92,6 @@
             100% { transform: translate(2%, -2%); }
         }
 
-        /* INTRO */
         .cine-intro {
             position: fixed;
             inset: 0;
@@ -135,7 +128,6 @@
             background: linear-gradient(90deg, var(--accent), #ffc107);
         }
 
-        /* TOPBAR */
         .topbar {
             position: relative;
             z-index: 10;
@@ -190,7 +182,6 @@
             border-color: var(--accent);
         }
 
-        /* ESCENA 3D */
         .stage {
             position: relative;
             z-index: 10;
@@ -232,7 +223,6 @@
             position: relative;
         }
 
-        /* Reflejo especular metálico que sigue al cursor */
         .card-glare {
             position: absolute;
             inset: 0;
@@ -253,9 +243,9 @@
             align-items: center;
             justify-content: space-between;
             text-align: center;
+            gap: 1rem;
         }
 
-        /* CABECERA FOTO DE LA TARJETA */
         .card-hero {
             position: relative;
             height: 210px;
@@ -423,7 +413,6 @@
             color: #ff9d5c;
         }
 
-        /* REVERSO QR */
         .qr-frame {
             background: #fff;
             padding: 14px;
@@ -478,7 +467,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* MARQUESINA */
         .cine-marquee {
             position: relative;
             z-index: 10;
@@ -506,20 +494,17 @@
 </head>
 <body>
 
-    <!-- INTRO -->
     <div class="cine-intro" id="cine-intro">
         <div class="cine-intro-title">Jh@nk´s<span>.</span></div>
         <div class="cine-intro-bar"><div class="cine-intro-fill" id="cine-intro-fill"></div></div>
     </div>
 
-    <!-- FONDO CINEMATOGRÁFICO -->
     <div class="cine-bg-wrap">
         <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80" alt="Fondo Jh@nk´s" class="cine-bg-img">
     </div>
     <div class="cine-bg-vignette"></div>
     <div class="cine-grain"></div>
 
-    <!-- TOPBAR -->
     <header class="topbar">
         <a href="index.html" class="logo">Jh@nk´s<span>.</span></a>
         <div class="top-actions">
@@ -529,12 +514,10 @@
         </div>
     </header>
 
-    <!-- ESCENA PRINCIPAL -->
     <main class="stage">
         <div class="card-3d-wrapper" id="card-3d-wrapper">
             <div class="card-flipper" id="card-flipper">
 
-                <!-- FRENTE -->
                 <article class="card-face card-front">
                     <div class="card-glare"></div>
                     <div class="card-hero">
@@ -559,7 +542,7 @@
                         </div>
 
                         <div class="cta-stack">
-                            <a href="https://wa.me/573108159422?text=Hola%20Jh@nk´s,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                            <a href="https://wa.me/573108159422?text=Hola%20Jh@nk%C2%B4s,%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn-wa">
                                 <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
                             </a>
 
@@ -572,7 +555,6 @@
                     </div>
                 </article>
 
-                <!-- REVERSO -->
                 <article class="card-face card-back">
                     <div class="card-glare"></div>
                     <div>
@@ -606,7 +588,6 @@
         </div>
     </main>
 
-    <!-- MARQUESINA -->
     <div class="cine-marquee">
         <div class="cine-marquee-track">
             <span>🍔 JH@NK´S COMIDAS RÁPIDAS</span>
@@ -639,10 +620,23 @@
             flipper.classList.toggle("flipped");
         }
 
-        function copyAddress() {
+        async function copyAddress() {
             const text = "Diagonal 16D # 11E-15, Barrio El Rosario, Pasto, Nariño";
-            navigator.clipboard?.writeText(text);
-            showToast("Dirección copiada al portapapeles");
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    ta.remove();
+                }
+                showToast("Dirección copiada al portapapeles");
+            } catch {
+                showToast("No se pudo copiar automáticamente");
+            }
         }
 
         function downloadVCard() {
@@ -665,7 +659,6 @@
             showToast("Contacto guardado (.vcf)");
         }
 
-        // QR apuntando a index.html en la misma carpeta
         const menuUrl = new URL("index.html", window.location.href).href;
         const qrBox = document.getElementById("digital-qr");
         new QRCode(qrBox, {
@@ -679,15 +672,19 @@
 
         function downloadQR() {
             const img = qrBox.querySelector("img");
-            if (!img) return;
+            const canvas = qrBox.querySelector("canvas");
+            const dataUrl = img?.src || canvas?.toDataURL("image/png");
+            if (!dataUrl) {
+                showToast("QR aún no disponible");
+                return;
+            }
             const a = document.createElement("a");
-            a.href = img.src;
+            a.href = dataUrl;
             a.download = "QR-Jhanks-Tarjeta.png";
             a.click();
             showToast("QR descargado");
         }
 
-        // Spotlight global + Tilt 3D en tarjeta
         document.addEventListener("mousemove", (e) => {
             document.documentElement.style.setProperty("--mx", `${e.clientX}px`);
             document.documentElement.style.setProperty("--my", `${e.clientY}px`);
@@ -713,8 +710,7 @@
             wrapper.style.transform = "rotateX(0deg) rotateY(0deg)";
         });
 
-        // FAVICON TITILANTE
-        function startFaviconBlink(iconSrc = "./images/favicon.png?v=3", intervalMs = 700) {
+        function startFaviconBlink(iconSrc = "./images/favicon.svg", intervalMs = 700) {
             const link = document.querySelector('link[rel="icon"]') || (() => {
                 const el = document.createElement("link");
                 el.rel = "icon";
@@ -766,14 +762,13 @@
             }, intervalMs);
         }
 
-        startFaviconBlink("./images/favicon.png?v=3", 700);
+        startFaviconBlink("./images/favicon.svg", 700);
 
-        // Intro GSAP
         const tl = gsap.timeline();
-        tl.to("#cine-intro-fill", { width: "100%", duration: 0.75, ease: "power2.inOut" })
-          .to("#cine-intro", { yPercent: -100, duration: 0.65, ease: "power4.inOut" })
+        tl.to("#cine-intro-fill", { width: "100%", duration: 2.2, ease: "power2.inOut" })
+          .to("#cine-intro", { yPercent: -100, duration: 1.5, ease: "power4.inOut" })
           .set("#cine-intro", { display: "none" })
-          .from(".card-3d-wrapper", { y: 36, opacity: 0, duration: 0.7, ease: "power3.out" }, "-=0.2");
+          .from(".card-3d-wrapper", { y: 36, opacity: 0, duration: 1.5, ease: "power3.out" }, "-=0.2");
     </script>
 </body>
 </html>

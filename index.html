@@ -2173,10 +2173,10 @@
         // Cortinilla de entrada + entrada escalonada del Hero
         const introTl = gsap.timeline();
         introTl
-            .to("#cine-intro-fill", { width: "100%", duration: 0.9, ease: "power2.inOut" })
-            .to("#cine-intro", { yPercent: -100, duration: 0.75, ease: "power4.inOut" })
+            .to("#cine-intro-fill", { width: "100%", duration: 2.2, ease: "power2.inOut" })
+            .to("#cine-intro", { yPercent: -100, duration: 1.5, ease: "power4.inOut" })
             .set("#cine-intro", { display: "none" })
-            .from(".gs-hero > *", { y: 36, opacity: 0, duration: 0.75, stagger: 0.12, ease: "power3.out" }, "-=0.25");
+            .from(".gs-hero > *", { y: 36, opacity: 0, duration: 1.5, stagger: 0.12, ease: "power3.out" }, "-=0.25");
 
         // Parallax de fondo del Hero
         gsap.to("#hero-bg-parallax", {

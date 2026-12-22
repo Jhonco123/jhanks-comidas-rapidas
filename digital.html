@@ -713,6 +713,61 @@
             wrapper.style.transform = "rotateX(0deg) rotateY(0deg)";
         });
 
+        // FAVICON TITILANTE
+        function startFaviconBlink(iconSrc = "./images/favicon.png?v=3", intervalMs = 700) {
+            const link = document.querySelector('link[rel="icon"]') || (() => {
+                const el = document.createElement("link");
+                el.rel = "icon";
+                document.head.appendChild(el);
+                return el;
+            })();
+
+            const size = 64;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.src = iconSrc;
+
+            const fallbackSvg = (bright) =>
+                "data:image/svg+xml," +
+                encodeURIComponent(
+                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="${bright ? "#ff7b2e" : "#121216"}"/>
+                        <circle cx="32" cy="32" r="10" fill="${bright ? "#fff3e6" : "#ff5e00"}"/>
+                    </svg>`
+                );
+
+            let bright = false;
+            let ready = false;
+            img.onload = () => { ready = true; };
+
+            setInterval(() => {
+                bright = !bright;
+                if (!ready || !ctx) {
+                    link.href = fallbackSvg(bright);
+                    return;
+                }
+                try {
+                    ctx.clearRect(0, 0, size, size);
+                    ctx.save();
+                    ctx.filter = bright
+                        ? "brightness(1.45) saturate(1.4) drop-shadow(0 0 6px #ff5e00)"
+                        : "brightness(0.65) contrast(1.1)";
+                    ctx.drawImage(img, 0, 0, size, size);
+                    ctx.restore();
+                    link.href = canvas.toDataURL("image/png");
+                } catch {
+                    link.href = fallbackSvg(bright);
+                }
+            }, intervalMs);
+        }
+
+        startFaviconBlink("./images/favicon.png?v=3", 700);
+
         // Intro GSAP
         const tl = gsap.timeline();
         tl.to("#cine-intro-fill", { width: "100%", duration: 0.75, ease: "power2.inOut" })
